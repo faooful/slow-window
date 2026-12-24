@@ -1,6 +1,6 @@
 # Slow window
 
-A slow view from a train or boat window, drawn live in the browser from real map and height data: https://faooful.github.io/slow-window/
+A slow view from a train or boat window, drawn live in the browser from real map and height data: https://slow-window.josephs.space/
 
 Eleven journeys: the 7 train in New York, London's Docklands Light Railway, Chicago's Brown Line, Tokyo's Yamanote Line, the West Highland Line and the ferry to Skye, Settle to Carlisle, the Bergen Line, the Flåm Railway and Nærøyfjord, the Glacier Express route, the Coast Starlight route, and the Hurtigruten route through Lofoten. It isn't made or endorsed by the companies that run them.
 
