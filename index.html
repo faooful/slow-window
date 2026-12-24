@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Slow window</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#14110f">
+<style>
+@font-face{font-family:Cabin;font-weight:500;src:url(data:font/woff2;base64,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) format("woff2")}
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;background:#14110f;overflow:hidden;color:#f3eadb;font:500 17px/1 Cabin,"Gill Sans",sans-serif;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+canvas{position:fixed;inset:0;touch-action:none;width:100%;height:100%;display:block}
+#sill{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:0 20px;max-width:900px;margin:auto;
+ padding:0 max(22px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-left));transition:opacity .7s,transform .9s cubic-bezier(.3,.7,.2,1)}
+.away #sill{opacity:0;transform:translateY(24px);pointer-events:none}
+.away{cursor:none}
+button{font:inherit;color:inherit;background:none;border:0;height:48px;min-width:48px;padding:0 10px;opacity:.55;transition:opacity .3s}
+button[aria-pressed=true]{opacity:1}
+.pick{display:flex;margin-left:-10px;font-size:20px}
+.pick button{opacity:1;display:flex;align-items:center;gap:7px;max-width:100%}.pick svg{width:12px;height:12px;flex:none;opacity:.7;margin:2px 0 0}#title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+.tog{display:flex;margin-right:-10px}
+svg{width:26px;height:26px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.off{transition:opacity .3s}[aria-pressed=true] .off{opacity:0}.on{opacity:0;transition:opacity .3s}[aria-pressed=true] .on{opacity:1}
+.sky{display:flex;align-items:center;gap:12px}
+input{-webkit-appearance:none;appearance:none;flex:1;width:100%;height:48px;margin:0;background:none;touch-action:none}
+input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--day)}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:#fff3dc;border:0;box-shadow:0 0 0 4px #14110f66,0 0 18px #ffdca088}
+input::-moz-range-track{height:6px;border-radius:3px;background:var(--day)}
+input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff3dc;border:0}
+#now{padding:0 0 0 4px;min-width:74px;text-align:right;font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid #ffe2ae;outline-offset:-4px;border-radius:8px}
+#sill>.sky{grid-column:1/4}#sill>.go{grid-column:2;grid-row:1}#sill>.tog{grid-column:3;grid-row:1}
+.rail{position:relative;flex:1;display:block}#way{display:block;position:relative;z-index:1}#dots{position:absolute;left:11px;right:11px;top:50%}#dots i{position:absolute;width:6px;height:6px;margin:-3px;border-radius:50%;background:#f3eadb}
+#way::-webkit-slider-runnable-track{height:2px;background:#f3eadb66}#way::-webkit-slider-thumb{margin-top:-10px}#way::-moz-range-track{height:2px;background:#f3eadb66}
+#now,#about{flex:none;width:142px;padding:0;text-align:right;opacity:.85;line-height:1.1}
+.sheet{position:fixed;inset:0;background:#14110ff2;overflow:auto;padding:max(28px,env(safe-area-inset-top)) 24px max(28px,env(safe-area-inset-bottom));line-height:1.5;z-index:3}.sheet>div{max-width:620px;margin:auto}.sheet[hidden]{display:none}#credits{user-select:text;-webkit-user-select:text}
+#list>div{max-width:940px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:2px 28px}
+#list button{display:grid;grid-template-columns:76px 1fr;gap:18px;align-items:center;height:auto;min-height:92px;padding:8px 6px;text-align:left;opacity:.8;border-radius:10px}#list button[aria-current=true]{opacity:1;background:#f3eadb12}
+#list svg{width:76px;height:64px;margin:0;stroke-width:2;overflow:visible}#list b{display:block;font-weight:500;font-size:20px;line-height:1.25}#list small{display:block;font-size:15px;line-height:1.35;opacity:.75;margin-top:3px}
+#map{inset:auto;position:fixed;z-index:1;touch-action:manipulation;transition:opacity .7s}#map[hidden]{display:none}.away #map{opacity:.82}
+#chart .hills{opacity:0;transition:opacity .3s}#chart.relief .hills{opacity:1}
+@media(max-width:640px){#sill{grid-template-columns:minmax(0,1fr) auto}#sill>.sky{grid-column:1/3}#sill>.go{grid-row:2}#sill>.tog{grid-column:2}#now,#about{width:112px}}
+#sorry{position:fixed;inset:0;display:grid;place-content:center;padding:32px;text-align:center;line-height:1.5}
+#sorry[hidden]{display:none}
+</style>
+<meta name="description" content="A slow view from a train or boat window, drawn live from real maps. Works offline after the first visit.">
+<link rel="canonical" href="https://faooful.github.io/slow-window/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Slow window">
+<meta property="og:description" content="A slow view from a train or boat window, drawn live from real maps. Works offline after the first visit.">
+<meta property="og:url" content="https://faooful.github.io/slow-window/">
+<meta property="og:image" content="https://faooful.github.io/slow-window/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<canvas id="c" role="img" aria-label="The view from a moving window"></canvas>
+<div id="sill">
+ <div class="pick"><button id="pick" aria-haspopup="dialog" aria-label="Choose a journey"><span id="title"></span><svg viewBox="0 0 12 12"><path d="M2.500 4.500L6 8l3.500-3.500"/></svg></button></div>
+ <div class="sky go"><span class="rail"><input id="way" type="range" min="0" max="1000" step="1" value="0" aria-label="Place on the journey"><span id="dots"></span></span><button id="about" aria-label="Where you are. Opens the credits"><span id="where">Fort William</span></button></div>
+ <div class="sky"><input id="hour" type="range" min="0" max="24" step="0.01" aria-label="Time of day"><button id="now" aria-pressed="false" aria-label="Follow the real time of day"></button></div>
+ <div class="tog">
+  <button id="chart" aria-pressed="false" aria-label="Map: off"><svg viewBox="0 0 26 26"><path d="M7 20.500c7-1 -1-7 6-8s2-6 6-7"/><circle cx="5" cy="20.500" r="1.900"/><circle cx="21" cy="5.500" r="1.900"/><path class="hills" d="M12 21l4-5 2.500 2.800L20.500 16l3.500 5"/></svg></button>
+  <button id="rain" aria-pressed="false" aria-label="Rain"><svg viewBox="0 0 26 26"><path d="M8 16a4.5 4.5 0 0 1-.4-9 6 6 0 0 1 11.500 1.600A3.800 3.800 0 0 1 18.500 16"/><path class="on" d="M9.500 19l-1 3M13.500 17l-1.600 5M17.500 19l-1 3"/><path class="off" d="M8 16h10.500"/></svg></button>
+  <button id="sound" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 26 26"><path d="M4 10.500v5h3.500L12 19.500v-13L7.500 10.500z"/><path class="on" d="M15.500 10a4.200 4.200 0 0 1 0 6M18.300 7.300a8 8 0 0 1 0 11.400"/><path class="off" d="M16 10.500l5 5M21 10.500l-5 5"/></svg></button>
+ </div>
+</div>
+<canvas id="map" hidden role="img" aria-label="Map of the journey"></canvas>
+<div id="list" class="sheet" hidden role="dialog" aria-label="Journeys"><div></div></div>
+<div id="credits" class="sheet" hidden><div><p>Every journey follows a real line or boat route. This app isn’t made or endorsed by the companies that run them. Hills, water, woods, roads, buildings and tunnels are placed from survey data. Trees and houses are drawn, and the weather and snow are made up to suit the time of year. Long tunnels are cut short. Where the winter sun never rises, the app borrows the nearest day when it does.</p><p>Line, ferry, roads, buildings and water: © OpenStreetMap contributors and Overture Maps Foundation, under the ODbL (openstreetmap.org/copyright). Some buildings may come from other open sources in Overture (docs.overturemaps.org/attribution).</p><p>Heights: produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme do not incur any liability for any use of the Copernicus WorldDEM-30.</p><p>Land cover: © ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, CC BY 4.0. Changed: simplified and combined with map data.</p><p>Tap to close.</p></div></div>
+<p id="sorry" hidden>This needs WebGL 2, which this browser doesn’t have or has turned off.</p>
+<p id="note" role="status" hidden></p>
+<style>#note{position:fixed;left:50%;top:max(34px,env(safe-area-inset-top));transform:translateX(-50%);margin:0;padding:12px 18px;border-radius:24px;background:#14110fd9;line-height:1.35;width:max-content;max-width:calc(100% - 72px);text-align:center;pointer-events:none;z-index:4}#note[hidden]{display:none}</style>
+<script>
+// Website only: the offline copy, and a word when a journey is slow to arrive or can't.
+{
+const note=document.getElementById('note');let timer,asked=true,chose=0;
+const say=(text,after,stay)=>{clearTimeout(timer);timer=setTimeout(()=>{note.textContent=text;note.hidden=false;if(stay)timer=setTimeout(()=>note.hidden=true,stay)},after)};
+const hush=()=>{clearTimeout(timer);note.hidden=true};
+document.getElementById('list').addEventListener('click',()=>{chose=performance.now()},true);
+// each journey is a script the page adds to <head>; it also adds the next stretch quietly near the end of one, which needs no word
+new MutationObserver(ms=>{for(const m of ms)for(const e of m.addedNodes)if(e.tagName=='SCRIPT'&&e.src.includes('/land/')){
+ if(!asked&&performance.now()-chose>1000)continue;asked=false;say('Fetching the journey…',1500);
+ e.addEventListener('load',hush);e.addEventListener('error',()=>{say(navigator.onLine?'That journey couldn’t be fetched. Try again in a moment.':'That journey needs the internet the first time.',0,6000)})}}).observe(document.head,{childList:true});
+const sw=navigator.serviceWorker;
+if(sw)addEventListener('load',async()=>{try{
+ await sw.register('sw.js');const r=await sw.ready;
+ // someone who put it on their home screen wants it on the journey itself, so keep every route
+ const app=matchMedia('(display-mode: standalone)').matches||navigator.standalone||(matchMedia('(display-mode: fullscreen)').matches&&!document.fullscreenElement);
+ const all=()=>{if(navigator.connection?.saveData)return;navigator.storage?.persist?.().catch(()=>{});r.active.postMessage('keep every journey')};
+ if(app)all();addEventListener('appinstalled',all);
+}catch(e){}});
+}
+</script>
+<script src="land/maps.js"></script>
+<script>
+{
+'use strict';
+const $=i=>document.getElementById(i), canvas=$('c');
+const gl=canvas.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'low-power'});
+if(!gl){$('sorry').hidden=false;$('sill').hidden=true;throw new Error('WebGL 2 is not available')}
+
+/* ---------- small maths ---------- */
+const mix=(a,b,t)=>a+(b-a)*t, clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x;
+const ss=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)};
+const lin=h=>[1,3,5].map(i=>(parseInt(h.slice(i,i+2),16)/255)**2.2);
+const mix3=(a,b,t)=>[mix(a[0],b[0],t),mix(a[1],b[1],t),mix(a[2],b[2],t)];
+function hash(i,j,s){let n=Math.imul(i|0,374761393)^Math.imul(j|0,668265263)^Math.imul(s|0,1442695041);n=Math.imul(n^n>>>13,1274126177);n=Math.imul(n^n>>>15,1911520717);return((n^n>>>16)>>>0)/4294967296}
+function vn(x,z,s){const i=Math.floor(x),j=Math.floor(z);let u=x-i,v=z-j;u=u*u*(3-2*u);v=v*v*(3-2*v);
+ return mix(mix(hash(i,j,s),hash(i+1,j,s),u),mix(hash(i,j+1,s),hash(i+1,j+1,s),u),v)}
+function fbm(x,z,s,o=4){let a=.5,r=0,t=0;for(let k=0;k<o;k++){r+=a*vn(x,z,s+k);t+=a;a*=.5;x=x*2.03+17;z=z*2.03+5}return r/t}
+const ridge=(x,z,s,o)=>{const n=fbm(x,z,s,o);return 1-Math.abs(n*2-1)};
+let seed=1;const rnd=()=>{seed=Math.imul(seed^seed>>>15,seed|1);seed^=seed+Math.imul(seed^seed>>>7,seed|61);return((seed^seed>>>14)>>>0)/4294967296};
+const reseed=(a,b)=>{seed=(Math.imul(a|0,73856093)^Math.imul(b|0,19349663))|1;rnd();rnd()};
+
+/* ---------- shaders ---------- */
+const COMMON=`#version 300 es
+precision highp float;precision highp sampler2D;
+uniform mat2 rot;uniform vec2 tanF;uniform vec2 shift,off;uniform mat2 yaw;uniform float flip,water,camY,time,fogD,mist,rainy,night,stars,cover;
+uniform float snowL,sunV;uniform vec3 leafA,leafB,sun,moon,L,Lc,amb,cZen,cHor,cGlow,cCloud,cShade;
+vec3 skyBase(vec3 d){float t=max(d.y,0.);float s=max(dot(d,sun),0.),q=s*s;q*=q;
+ vec3 c=mix(cHor,cZen,1.-exp(-t*4.6));float low=exp(-t*5.);
+ c+=cGlow*(pow(q,2.)*.22*(.35+.65*low)+pow(q,12.)*.34);
+ float m=max(dot(d,moon),0.);c+=vec3(.05,.07,.11)*pow(m,24.)*night;return c;}
+vec3 haze(vec3 c,vec3 p){float gy=dot(c,vec3(.3,.55,.15));c=mix(c,gy*vec3(.72,.92,1.35),night*.72*(1.-smoothstep(.03,.2,gy)));float d=length(p);vec3 v=p/d;float y=p.y+camY;
+ float f=1.-exp(-d*fogD);float low=exp(-max(y-water+d*d*6.7e-8,0.)/38.)*(1.-exp(-d/2600.))*mist;f=1.-(1.-f)*(1.-low*.9);
+ return mix(c,skyBase(normalize(vec3(v.x,.015+max(v.y,0.)*.6,v.z))),f);}
+`;
+const VP=`vec4 proj(vec3 p){p.y=mix(p.y,2.*(water-camY)-p.y,flip);p.xy=rot*p.xy;p.xy-=shift*p.z;return vec4(p.xy/tanF,p.z*1.000133-8.0005,p.z);}
+vec3 seat(vec3 a){vec2 h=yaw*(a.xz+off);return vec3(h.x,a.y-camY-dot(h,h)*6.7e-8,h.y);}
+`;
+const CUT=`if(flip>.5&&P.y+camY<water-.3)discard;`;
+const OUT=`out vec4 o;vec3 enc(vec3 c){return pow(max(c,0.),vec3(.4545));}
+`;
+const WATER=OUT+`in vec3 P;in vec2 W;in float Y;uniform sampler2D tex,mirror;uniform float swell;
+void main(){float d=length(P);vec3 v=P/d;float t=time;
+ vec2 a=texture(tex,W/32.+vec2(t*.012,-t*.019)).rg,b=texture(tex,W/16.+vec2(-t*.03,t*.021)).rg,c=texture(tex,W/128.+vec2(t*.004,t*.006)).rg,e=texture(tex,W/4.+vec2(t*.05,-t*.07)).rg;
+ vec2 g=((a-.5)*1.1+(b-.5)*.8+(c-.5)*1.+(e-.5)*.45*exp(-d/45.))*mix(.45,1.,swell);
+ g=yaw*g;float calm=texture(tex,W/512.+t*.0006).b;g*=.55+.9*calm;
+ vec3 n=normalize(vec3(-g.x*.62,1.,-g.y*.62));float cs=max(dot(-v,n),0.);
+ float F=.02+.98*pow(1.-cs,5.);F=mix(F,min(F,.72),.6);
+ vec2 uv=gl_FragCoord.xy/vec2(textureSize(mirror,0))*vec2(.5);
+ float far=1./(1.+d*.004);uv+=vec2(g.x*.05,-abs(g.y)*.13-.01*0.)*mix(.35,1.,far);
+ vec3 r=pow(texture(mirror,clamp(uv,.002,.998)).rgb,vec3(2.2));
+ vec3 body=mix(vec3(.012,.052,.062),vec3(.03,.10,.10),clamp(Y*2.+.4,0.,1.))*(amb*1.6+Lc*.45);
+ vec3 col=mix(body,r,F);
+ vec3 R=reflect(v,n);float s=max(dot(normalize(R*vec3(1.,.55,1.)),normalize(sun*vec3(1.,.55,1.))),0.);
+ col+=cGlow*(pow(s,420.)*2.4+pow(s,60.)*.12)*smoothstep(-.06,.02,sun.y)*(1.-rainy*.9)*sunV;
+ float ms=max(dot(normalize(R*vec3(1.,.5,1.)),normalize(moon*vec3(1.,.5,1.))),0.);col+=vec3(.6,.66,.72)*(pow(ms,300.)*.8+pow(ms,50.)*.05)*night;
+ float fm=texture(tex,W/vec2(32.,16.)+vec2(0.,t*.01)).b*.45+texture(tex,W/vec2(8.,4.)+vec2(t*.03,0.)).b*.3+texture(tex,W/vec2(2.,1.)+vec2(t*.05,t*.03)).b*.25;
+ float wake=smoothstep(19.,8.5,P.z+2.5*sin(P.x*.2+t*.3))*swell;float foam=smoothstep(.62-.10*wake,.76-.08*wake,fm)*wake*(.2+.7*texture(tex,W/vec2(1.,.5)+vec2(t*.07,0.)).b);
+ foam+=smoothstep(.74,.9,fm+Y*.5)*.3*swell*exp(-d/90.);col=mix(col,(amb*1.2+Lc*.8)*.85,clamp(foam,0.,.85));
+ o=vec4(enc(haze(col,P)),1.);}`;
+const S={
+sky:[`out vec2 q;void main(){q=vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.;gl_Position=vec4(q,.99999,1.);}`,
+OUT+`in vec2 q;uniform sampler2D tex;uniform float drift;
+float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+void main(){vec3 d=vec3(q*tanF+shift,1.);d.xy=d.xy*rot;d=normalize(d);if(flip>.5)d.y=-d.y;
+ vec2 gd=d.xz*yaw;/*east, north*/vec3 g3=vec3(gd.x,d.y,gd.y);vec3 c=skyBase(d);float up=smoothstep(0.,.12,d.y);
+ if(stars>.01&&d.y>0.){vec2 g=vec2(atan(g3.x,g3.z)*cos(asin(d.y)),asin(d.y))*95.,i=floor(g),f=fract(g)-.5;float r=h(i);vec2 w=vec2(h(i+7.),h(i+13.))-.5;
+  float s=smoothstep(.13,.0,length(f-w*.7))*step(.72,r)*(.25+pow(h(i+3.),6.)*1.2);s*=.8+.2*sin(time*(1.+3.*r)+r*50.);c+=vec3(.75,.82,1.)*s*stars*up;}
+ float m=dot(d,moon);float disc=smoothstep(.99985,.99990,m);vec2 mp=(d.xy-moon.xy)*46.;float mare=texture(tex,mp*.09+.31).r;
+ c=mix(c,vec3(.93,.9,.8)*(.62+.6*mare),disc*night);
+ float sd=dot(d,sun);
+ float y=max(d.y,.012)+.045;vec2 u=g3.xz/y*.028+vec2(drift,0.);
+ float a=texture(tex,u).g,b=texture(tex,u*2.7+.4+time*.00035).g,e=texture(tex,u*7.3+.1).g;
+ float n=a*.62+b*.27+e*.11;float cv=smoothstep(.60-cover*.34,.78-cover*.26,n);
+ float th=texture(tex,u+normalize(sun.xz+.001).yx*0.+vec2(sun.x,sun.y+.25)*.02).g*.62+b*.27+e*.11;
+ float lit=clamp(.55+(n-th)*5.+(.72-n)*.8,0.,1.);vec3 cc=mix(cShade,cCloud,lit);
+ cc+=cGlow*pow(max(sd,0.),10.)*.55*(1.-cv*.6);
+ float hz=smoothstep(0.,.1,d.y);
+ vec2 w2=vec2(atan(g3.x,g3.z)/6.2831853,d.y*9.);float st=textureLod(tex,w2*vec2(3.,.5)+vec2(drift,0.),0.).g*.7+textureLod(tex,w2*vec2(8.,1.9)-vec2(drift*2.,0.),0.).g*.3;
+ float band=smoothstep(.5,.72,st)*smoothstep(.015,.06,d.y)*smoothstep(.34,.12,d.y)*.55;
+ c=mix(c,mix(cc,skyBase(d),.25),band);c=mix(c,cc,cv*hz*.92);c+=(cGlow+vec3(.12,.16,.16)*cGlow.r)*smoothstep(.99982,.99988,sd)*2.4*(1.-cv*hz*.65)*smoothstep(-.03,.02,sun.y);
+ o=vec4(enc(c),1.);}`],
+land:[VP+`layout(location=0)in vec3 a;layout(location=1)in vec2 n;layout(location=2)in vec4 k;uniform vec2 wat;out vec3 P,N;out vec4 K;out vec2 W;
+void main(){P=seat(a);W=a.xz+wat;vec2 m=yaw*n;N=vec3(m.x,sqrt(max(0.,1.-dot(n,n))),m.y);K=k;gl_Position=proj(P);}`,
+OUT+`in vec3 P,N;in vec4 K;in vec2 W;uniform sampler2D tex;
+void main(){${CUT}float d=length(P);
+ vec4 t=texture(tex,W/8.),t2=texture(tex,W/64.),t3=texture(tex,W/512.);
+ vec3 c=K.rgb*(.62+.5*t.b*smoothstep(260.,20.,d)+.28*(1.-smoothstep(20.,260.,d))*0.+.34*t2.b+.30*t3.b);
+ c=mix(c,c*vec3(1.22,1.02,.80),smoothstep(.45,.75,t3.b*.6+t2.b*.4)*.6);c*=.82+.36*smoothstep(.2,.8,texture(tex,W/vec2(256.,128.)).b);
+ float rk=smoothstep(.90,.72,normalize(N).y),nr=smoothstep(2600.,300.,d);
+ c*=1.+nr*((t2.b-.5)*.55+(t.b-.5)*.45*smoothstep(500.,60.,d));c=mix(c,c*vec3(1.05,.68,.46),smoothstep(.54,.66,t2.b*.65+t3.b*.35)*.55*(1.-rk));c=mix(c,c*vec3(.62,.66,.60),smoothstep(.55,.70,t2.r*.5+t.b*.5)*.5*nr);
+{vec2 cr=vec2(W.x+W.y,P.y+camY);float q=texture(tex,cr/vec2(64.,32.)).b*.6+texture(tex,cr/vec2(16.,8.)).b*.4;float q2=texture(tex,cr/vec2(5.,3.)).b*.5+texture(tex,cr/vec2(19.,8.)).b*.5;c*=1.-rk*(.40*smoothstep(.40,.70,q)-.12);c*=1.+rk*nr*(q2-.5)*1.5;c=mix(c,vec3(.10,.105,.045),rk*nr*smoothstep(.52,.62,q*.6+q2*.4)*.7);}
+ c=mix(c,vec3(.60,.65,.72)*(.86+.2*t2.b+.12*t.b*nr),K.a);
+ vec3 n=normalize(N+vec3(t2.r-.5,0.,t2.g-.5)*.8+vec3(t.r-.5,0.,t.g-.5)*.5*smoothstep(400.,40.,d));
+ float df=max(dot(n,L)*.82+.18,0.);vec3 v=P/d;float back=pow(max(dot(v,L),0.),6.)*.35;
+ c*=amb*(.7+.3*n.y)+Lc*(df+back);
+ o=vec4(enc(haze(c,P)),1.);}`],
+leaf:[VP+`layout(location=0)in vec4 a;layout(location=1)in vec3 b;layout(location=2)in vec2 slope;uniform float shade;out vec3 P;out vec2 U,G;flat out vec4 T;out float D;flat out float V;flat out float H;
+const vec2 A[8]=vec2[](vec2(1.,1.),vec2(.86,1.),vec2(.42,1.),vec2(.55,1.),vec2(1.7,1.),vec2(1.35,1.),vec2(.7,1.),vec2(1.5,1.));
+void main(){vec2 g=vec2(gl_VertexID&1,gl_VertexID>>1);int t=int(b.x);G=g;
+ float fl=step(.5,fract(b.y*7.7));vec2 u=vec2(fl>.5?1.-g.x:g.x,1.-g.y);U=(vec2(t&3,t>>2)+.004+u*.992)*vec2(.25,.5);
+ vec3 p=seat(a.xyz);float ds=length(p.xz);D=ds;H=a.y;V=smoothstep(.62,.28,length(slope))*(1.-.45*smoothstep(400.,1500.,ds));float sh=clamp(pow(330./ds,1.15),.03,1.),near=t==5?smoothstep(130.,85.,ds):1.;
+ float tall=a.w*near;if(sh<.999)tall*=smoothstep(sh,sh*.82,b.z)*pow(sh,-.34)*smoothstep(5200.,4200.,ds);float w=tall*A[t].x;
+ if(shade>.5){vec2 s=-L.xz/max(L.y,.12);s*=min(1.,2.4/max(length(s),.01));p.x+=(g.x-.5)*w+s.x*g.y*tall;p.z+=s.y*g.y*tall;p.y+=tall*.03+.12+dot(slope,vec2((g.x-.5)*w+s.x*g.y*tall,s.y*g.y*tall)*yaw);}
+ else{float sw=sin(time*1.1+a.x*.35+a.z)*.012;p.x+=(g.x-.5)*w+sw*g.y*g.y*tall*(t==5?5.:1.);p.y+=g.y*tall;}
+ P=p;T=vec4(b.y,float(t),fl,a.w);if(tall<=0.){gl_Position=vec4(2.,2.,2.,1.);return;}gl_Position=proj(p);if(shade>.5)gl_Position.z-=.0016*gl_Position.w;}`,
+OUT+`in vec3 P;in vec2 U,G;flat in vec4 T;in float D;flat in float V;flat in float H;uniform sampler2D atlas;uniform float shade;
+void main(){${CUT}vec4 t=texture(atlas,U);vec2 dx=dFdx(U*vec2(2048.,1024.)),dy=dFdy(U*vec2(2048.,1024.));float lod=max(0.,.5*log2(max(dot(dx,dx),dot(dy,dy))));
+ float a=t.a*(1.+lod*.2);if(T.y==5.)a*=smoothstep(-.06,.16,G.y);
+ if(shade>.5){float s=a*(1.-G.y*.75)*(T.y==4.?.16:T.y==5.?0.:.4)*V*clamp(dot(Lc,vec3(.4))*1.5,0.,1.);o=vec4(0.,0.,0.,s);return;}
+ a=clamp((a-.42)/max(fwidth(a),.08)+.5,0.,1.);if(a<(flip>.5?.5:.06))discard;
+ vec2 nn=t.rg*2.-1.;if(T.z>.5)nn.x=-nn.x;vec3 n=normalize(vec3(nn,-sqrt(max(.05,1.-dot(nn,nn)))));
+ int k=int(T.y);float v=T.x;vec3 c=mix(leafA,leafB,v);
+ if(k==3)c=mix(vec3(.035,.085,.035),vec3(.07,.12,.04),v);if(k==4)c=mix(vec3(.10,.095,.035),vec3(.17,.105,.05),v);
+ if(k==5)c=mix(vec3(.075,.07,.026),vec3(.125,.09,.036),v);if(k==6)c=mix(leafA*1.2,leafB*1.18,v);if(k==7)c=vec3(.72,.68,.6);
+ float fr=smoothstep(snowL-60.,snowL+260.,H);if(k!=3&&k!=7)c=mix(c,vec3(.17,.145,.125),fr*.8);c=mix(c,vec3(.55,.60,.68),fr*smoothstep(.30,.75,t.b+.25*nn.y)*(k==3?.55:.38));
+ c*=.25+1.35*t.b;vec3 e=normalize(P);
+ float df=max(dot(n,L)*.75+.25,0.);float back=pow(max(dot(e,L),0.),4.)*(k==7||k==5?.2:k==4?.35:.9)*t.b;
+ c*=amb*(.75+.35*n.y)*mix(.55,1.,smoothstep(0.,.25,G.y))+Lc*(df*.95+back);
+ o=vec4(enc(haze(c,P)),a);}`],
+thing:[VP+`layout(location=0)in vec3 a;layout(location=1)in vec3 n;layout(location=2)in vec4 k;layout(location=3)in vec2 u;out vec3 P,N;out vec4 K;out vec2 U;flat out float H;
+void main(){P=seat(a);vec2 m=yaw*n.xz;N=vec3(m.x,n.y,m.y);K=k;U=u;H=fract(k.r*91.7+a.x*.37);gl_Position=proj(P);}`,
+OUT+`in vec3 P,N;in vec4 K;in vec2 U;flat in float H;uniform float lamps;
+float h(vec2 p){p=fract(p*vec2(123.34,456.21)+H);p+=dot(p,p+45.32);return fract(p.x*p.y);}
+void main(){${CUT}vec3 c=K.rgb,n=normalize(N);float glow=0.;
+ if(K.a>.5){vec2 g=vec2(U.x/2.7,(U.y-1.6)/2.6),i=floor(g),f=fract(g)-.5;float w=step(abs(f.x),.17)*step(abs(f.y),.23)*step(0.,U.y-1.6),bar=step(.018,abs(f.x))*step(.018,abs(f.y));
+  float fade=clamp(1.-fwidth(g.x)*1.6,0.,1.);c=mix(c,vec3(.05,.06,.08),w*bar*max(fade,.3));glow=w*bar*step(h(i),.45)*lamps;}
+ float df=max(dot(n,L)*.8+.2,0.);c*=amb*(.75+.25*n.y)+Lc*(df+.12*pow(max(dot(normalize(P),L),0.),4.));c+=vec3(1.,.55,.2)*glow*1.1;
+ o=vec4(enc(haze(c,P)),1.);}`],
+sea:[VP+`layout(location=0)in vec2 a;uniform float swell;uniform vec2 wat;out vec3 P;out vec2 W;out float Y;
+void main(){float z=a.y,x=a.x*(z*tanF.x*1.12+4.)+shift.x*z;W=wat+vec2(x,z)*yaw;const float k=6.2831853/1024.;
+ float f=swell*exp(-z/140.);
+ float y=(sin(k*(W.x*46.+W.y*34.)+time*.95)*.17+sin(k*(W.x*83.-W.y*60.)+time*1.3)*.085+sin(k*(W.x*150.+W.y*101.)-time*1.75)*.045)*f;Y=y;
+ P=vec3(x,water-camY+y-(x*x+z*z)*6.7e-8,z);gl_Position=proj(P);}`,WATER],
+// the same water lying in the squares, for lochs and the sea beside the line
+loch:[VP+`layout(location=0)in vec3 a;uniform vec2 wat;out vec3 P;out vec2 W;out float Y;void main(){P=seat(a);W=a.xz+wat;Y=0.;gl_Position=proj(P);}`,WATER],
+lamp:[VP+`layout(location=0)in vec4 a;layout(location=1)in vec4 b;uniform float px,lamps;out vec3 C;out vec3 P;
+void main(){P=seat(a.xyz);gl_Position=proj(P);float r=a.w*6./max(P.z,1.)*px;float on=1.;
+ if(b.w>0.){float f=fract(time/7.+b.w);on=.12+exp(-pow((f-.5)*14.,2.))*2.6;}if(b.w<0.)on=step(fract(time/3.+b.w),.3)*1.4;
+ C=b.rgb*lamps*on*clamp(r/3.,.25,1.)*exp(-P.z*fogD*.7);gl_PointSize=clamp(r,3.,240.);}`,
+OUT+`in vec3 C;in vec3 P;void main(){${CUT}vec2 p=gl_PointCoord*2.-1.;float d=length(p);float g=exp(-d*d*26.)+.16*pow(max(0.,1.-d),2.4);o=vec4(enc(C*g)*step(d,1.),0.);}`],
+glass:[`out vec2 q;void main(){vec2 g=vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.;q=g*.5+.5;gl_Position=vec4(g,0.,1.);}`,
+OUT+`in vec2 q;uniform sampler2D scene,tex;uniform vec2 res;uniform vec4 pane;uniform vec4 look;/*radius,style,fade,dpr*/uniform float rainA,tunnel,rush;uniform vec2 lean;
+float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float box(vec2 p,vec2 b,float r){vec2 d=abs(p)-b+r;return min(max(d.x,d.y),0.)+length(max(d,0.))-r;}
+float bead(vec2 u){vec2 i=floor(u),f=fract(u)-.5;float r=h(i);float life=fract(r*17.+time*.018);vec2 w=(vec2(h(i+3.),h(i+9.))-.5)*.62;float s=mix(.07,.22,r*r)*smoothstep(0.,.08,life)*smoothstep(1.,.75,life);
+ return s<.01?0.:step(r,.55+.4*rainA)*sqrt(max(0.,1.-pow(length((f-w)*vec2(1.1,1.))/s,2.)))*s*3.;}
+float run(vec2 u,float sp){u.x+=u.y*look.y*.0+(1.-look.y)*u.y*-.28;u*=vec2(1.,.28);float c=floor(u.x);u.y+=time*sp*(.6+.8*h(vec2(c,2.)))+h(vec2(c,5.))*9.;vec2 i=vec2(c,floor(u.y)),f=vec2(fract(u.x),fract(u.y))-.5;
+ float r=h(i);if(r>.12+.4*rainA)return 0.;float x=(r-.2)*.7+sin(u.y*9.+r*20.)*.05;vec2 p=vec2(f.x-x,(f.y+.25)/.28);float b=sqrt(max(0.,1.-dot(p,p)/.0145))*.4;
+ float tr=smoothstep(.055,.0,abs(f.x-x))*smoothstep(-.24,.0,f.y)*smoothstep(.48,.1,f.y)*.12;return max(b,tr);}
+float wet(vec2 u){return bead(u*26.)+bead(u*13.+4.)*.9+run(u*9.,.05)+run(u*6.+3.3,.075);}
+void main(){vec2 p=q*res;vec2 c=(pane.xy+pane.zw)*.5,b=(pane.zw-pane.xy)*.5;float D=look.w;float d=box(p-c,b,look.x)/D;vec2 back=lean*vec2(12.,11.)*D;float g2=box(p-c-back,b,look.x)/D;
+ vec3 col;
+ if(d<1.){vec2 uv=q;float bl=0.;
+  if(rainA>.01){vec2 u=(q*res-back)/(420.*D);float e=.0022;float w=wet(u),wx=wet(u+vec2(e,0.)),wy=wet(u+vec2(0.,e));vec2 n=vec2(wx-w,wy-w)/e*.012;uv-=n*vec2(res.y/res.x,1.)*.55;bl=(1.-smoothstep(.0,.12,w))*1.2*rainA;}
+  col=textureLod(scene,clamp(uv,.001,.999),bl).rgb;
+  if(tunnel>.001){float s=texture(tex,vec2(q.x*.25+rush,q.y*.8)).b;vec3 k=vec3(.030,.024,.019)*(.3+s*1.6)*(.35+.9*exp(-abs(q.y-.45)*3.));col=mix(col,enc(k),smoothstep(0.,1.,tunnel*1.6-(1.-q.x)*.6));}
+  vec3 g=(1.-tunnel)*max(textureLod(scene,uv,4.).rgb-.55,0.)*.35+(1.-tunnel)*max(textureLod(scene,uv,6.).rgb-.5,0.)*.3;col+=g*g*1.6;
+  col=mix(col,textureLod(scene,uv,4.).rgb*1.02,rainA*.08);
+  col*=1.-.5*exp(min(g2,0.)/7.)-.10*exp(min(g2,0.)/60.);
+  col=mix(col,col*col*(3.-2.*col),.22);
+  if(g2>-1.){vec3 l=pow(textureLod(scene,clamp((p-back*2.)/res,.03,.97),5.).rgb,vec3(2.2))+.004;vec3 side=mix(vec3(.20,.125,.075),vec3(.34,.24,.11),look.y);
+   float gr=mix(texture(tex,p/D/vec2(300.,22.)).b,.55,look.y);vec3 m=g2<2.5?vec3(.01)+l*.02:side*l*(.75-.045*g2)*(.7+.6*gr);m*=1.-.45*exp(d/2.5);col=mix(col,enc(m*1.25),smoothstep(-.6,.6,g2));}
+ }
+ if(d>-1.){vec2 e=vec2(D,0.);vec2 g=normalize(vec2(box(p+e.xy-c,b,look.x)-box(p-e.xy-c,b,look.x),box(p+e.yx-c,b,look.x)-box(p-e.yx-c,b,look.x))+1e-5);
+  vec2 near=clamp((p-g*(d+26.)*D)/res,.02,.98);vec3 l=pow(textureLod(scene,near,5.5).rgb,vec3(2.2))*.75+pow(textureLod(scene,vec2(.5,.55),8.).rgb,vec3(2.2))*.25;l*=1.-tunnel*.93;l+=.006;
+  vec3 wall=mix(vec3(.095,.118,.10),vec3(.075,.125,.175),look.y),rim=mix(vec3(.26,.155,.085),vec3(.50,.33,.13),look.y);
+  float w=mix(11.,13.,look.y);vec3 m;
+  if(d<4.)m=vec3(.008)+l*.02*smoothstep(1.,4.,d);
+  else if(d<4.+w){float x=(d-4.)/w;float n=mix(1.-x*1.15,cos(x*3.1416)*.9,look.y);float gr=mix(texture(tex,p/D/vec2(300.,22.)).b,.55,look.y);
+   m=rim*l*(.16+max(n,0.)*1.25)*(.7+.6*gr)+l*pow(max(n,0.),14.)*.22*look.y;m*=1.-.5*smoothstep(.93,1.,x);}
+  else{float x=d-4.-w;m=wall*l*(.60*exp(-x/70.)+.17)*(.93+.14*texture(tex,p/D/90.).b);m*=.45+.55*smoothstep(0.,7.,x);}
+  col=mix(col,enc(m*1.25),smoothstep(-.6,.6,d));
+ }
+ col*=look.z;col+=(h(p*.37+fract(time)*7.)-.5)/200.;o=vec4(col,1.);}`]};
+const prog={};
+for(const k in S){const p=gl.createProgram();S[k].forEach((s,i)=>{const h=gl.createShader(i?gl.FRAGMENT_SHADER:gl.VERTEX_SHADER);gl.shaderSource(h,COMMON+s);gl.compileShader(h);
+  if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))console.error(k,gl.getShaderInfoLog(h));gl.attachShader(p,h)});gl.linkProgram(p);
+ if(!gl.getProgramParameter(p,gl.LINK_STATUS))console.error(k,gl.getProgramInfoLog(p));
+ const u={};for(let i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<n;i++){const a=gl.getActiveUniform(p,i);u[a.name]=[gl.getUniformLocation(p,a.name),a.type]}prog[k]={p,u}}
+let cur;
+const use=k=>{cur=prog[k];gl.useProgram(cur.p)};
+function set(o){for(const n in o){const u=cur.u[n];if(!u)continue;const v=o[n];switch(u[1]){case gl.FLOAT:gl.uniform1f(u[0],v);break;case gl.FLOAT_VEC2:gl.uniform2fv(u[0],v);break;case gl.FLOAT_VEC3:gl.uniform3fv(u[0],v);break;case gl.FLOAT_VEC4:gl.uniform4fv(u[0],v);break;case gl.FLOAT_MAT2:gl.uniformMatrix2fv(u[0],false,v);break;default:gl.uniform1i(u[0],v)}}}
+
+/* ---------- textures drawn at start-up ---------- */
+const texture=(unit,wrap)=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,wrap);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,wrap);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);return t};
+const aniso=gl.getExtension('EXT_texture_filter_anisotropic');
+{ // R,G: slope of a tiling noise; B: its height; G is shared with nothing else, so clouds read their own copy below
+ const n=512,F=(p0,oct,s)=>{const f=new Float32Array(n*n);let a=.5,p=p0;for(let o=0;o<oct;o++){const g=new Float32Array(p*p);for(let i=0;i<p*p;i++)g[i]=hash(i%p,i/p|0,s+o);
+   for(let y=0;y<n;y++){const v=y/n*p,j=v|0;let t=v-j;t=t*t*t*(t*(t*6-15)+10);const j1=(j+1)%p*p,j0=j*p;for(let x=0;x<n;x++){const u=x/n*p,i=u|0;let r=u-i;r=r*r*r*(r*(r*6-15)+10);const i1=(i+1)%p;
+     f[y*n+x]+=a*mix(mix(g[j0+i],g[j0+i1],r),mix(g[j1+i],g[j1+i1],r),t)}}a*=.52;p*=2}
+   let lo=9,hi=-9;for(const v of f){if(v<lo)lo=v;if(v>hi)hi=v}for(let i=0;i<f.length;i++)f[i]=(f[i]-lo)/(hi-lo);return f};
+ const w=F(8,6,300),d=new Uint8Array(n*n*4);
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){const i=y*n+x,k=i*4;d[k]=clamp(128+(w[y*n+(x+1)%n]-w[i])*2600,0,255);d[k+1]=clamp(128+(w[(y+1)%n*n+x]-w[i])*2600,0,255);d[k+2]=w[i]*255;d[k+3]=255}
+ texture(0,gl.REPEAT);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,n,n,0,gl.RGBA,gl.UNSIGNED_BYTE,d);gl.generateMipmap(gl.TEXTURE_2D);if(aniso)gl.texParameterf(gl.TEXTURE_2D,aniso.TEXTURE_MAX_ANISOTROPY_EXT,4);
+ const c=F(4,7,340),m=F(6,3,360);for(let i=0;i<n*n;i++){d[i*4]=m[i]*255;d[i*4+1]=c[i]*255}
+ texture(4,gl.REPEAT);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,n,n,0,gl.RGBA,gl.UNSIGNED_BYTE,d);gl.generateMipmap(gl.TEXTURE_2D);
+}
+{ // trees, hedges, grass, sheep. Red and green hold the surface direction, blue the brightness.
+ const T=512,cv=document.createElement('canvas');cv.width=T*4;cv.height=T*2;const g=cv.getContext('2d',{willReadFrequently:true});
+ const enc=(x,y,b)=>`rgb(${128+x*120|0},${128+y*120|0},${clamp(b)*255|0})`;
+ const dab=(x,y,r,nx,ny,b)=>{g.fillStyle=enc(nx,ny,b);g.beginPath();g.ellipse(x,y,r,r*.62,rnd()*3.1416,0,6.283);g.fill()};
+ const limb=(x0,y0,x1,y1,w0,w1)=>{const n=7;let x=x0,y=y0;for(let i=1;i<=n;i++){const t=i/n,X=mix(x0,x1,t)+(i<n?(rnd()-.5)*w0*1.2:0),Y=mix(y0,y1,t);g.lineWidth=mix(w0,w1,t);g.lineCap='round';g.strokeStyle=enc(.2,.1,.2);g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.stroke();x=X;y=Y}};
+ const puff=(x,y,r,cx,cy,R,n,s,lo)=>{const l=[];for(let i=0;i<n;i++){const a=rnd()*6.283,q=Math.sqrt(rnd());l.push([Math.cos(a)*q,Math.sin(a)*q])}l.sort((a,b)=>b[1]-a[1]);
+   for(const[u,v]of l){const X=x+u*r*1.050,Y=y+v*r*.92,nx=clamp(u*.65+(X-cx)/R*.5,-1,1),ny=clamp(-v*.65-(Y-cy)/R*.5,-1,1);dab(X,Y,s*(.6+.8*rnd()),nx,ny,lo+.42*(.5-v*.5)+.3*rnd()+.12*(cy-Y)/R)}};
+ const tile=(t,f)=>{g.save();g.beginPath();g.rect((t&3)*T+3,(t>>2)*T+3,T-6,T-6);g.clip();g.translate((t&3)*T,(t>>2)*T);reseed(t+4,77);f();g.restore()};
+ const broad=(cx,cy,rx,ry,N,r,n,s,tr)=>{limb(cx,T,cx+4,cy+ry*.3,tr,tr*.55);for(let i=0;i<7;i++){const a=-Math.PI*(.12+.76*i/6);limb(cx+2,cy+ry*(.75-.3*rnd()),cx+Math.cos(a)*rx*.75,cy+Math.sin(a)*ry*.6,tr*.45,3)}
+   const p=[];for(let i=0;i<N;i++){const a=rnd()*6.283,q=Math.sqrt(rnd())*.86;p.push([cx+Math.cos(a)*q*rx,cy+Math.sin(a)*q*ry,r*(.65+.6*rnd())])}p.sort((a,b)=>b[1]-a[1]);for(const[x,y,k]of p)puff(x,y,k,cx,cy,Math.max(rx,ry),n,s,.12)};
+ tile(0,()=>broad(256,215,215,175,95,36,330,3.1,28));
+ tile(1,()=>broad(256,225,180,208,85,34,330,3.1,22));
+ tile(2,()=>{limb(256,T,256,120,26,5);for(let y=440;y>30;y-=11){const w=190*Math.pow(Math.sin(Math.PI*clamp((480-y)/480)*.93+.15),.7);for(let k=0;k<4;k++)puff(256+(rnd()-.5)*w*1.500,y,26+w*.07,256,250,240,190,3.200,.1)}});
+ tile(3,()=>{limb(256,T,256,20,24,3);for(let y=470;y>16;y-=13){const w=(y-6)/470*225*(.8+.35*rnd());for(let i=0;i<w*1.500;i++){const u=rnd()*2-1,X=256+u*w,Y=y+Math.abs(u)*w*.22+rnd()*16;dab(X,Y,8*(.5+.7*rnd()),u*.85,.3-.3*Math.abs(u),.1+.35*rnd()+.25*(1-(Y-y)/40)*rnd())}}});
+ tile(4,()=>{for(let i=0;i<120;i++){const x=34+rnd()*444,h=170+190*Math.sin(Math.PI*x/512)*(.6+.4*rnd());puff(x,T-Math.sqrt(rnd())*h*.95,40*(.6+.6*rnd()),256,340,270,260,3.400,.08)}g.fillStyle=enc(0,0,.12);});
+ tile(5,()=>{for(let i=0;i<1500;i++){const x=20+rnd()*472,e=Math.min(1,Math.min(x,512-x)/130),h=(60+240*rnd()+170*rnd()*rnd())*(.35+.65*e),b=(rnd()-.5)*(60+h*.35),y=i/1500;g.fillStyle=enc((rnd()-.5)*1.200,.5,.22+.35*rnd()+.4*(1-y)*rnd()+.15*h/470);const w=1.300+1.900*rnd();g.beginPath();g.moveTo(x-w,T);g.quadraticCurveTo(x+b*.15-w,T-h*.6,x+b,T-h);g.quadraticCurveTo(x+b*.15+w,T-h*.6,x+w,T);g.fill();
+   if(rnd()<.10)for(let k=0;k<8;k++)dab(x+b+(rnd()-.5)*6,T-h+k*5-10,3.200,0,.6,.7+.3*rnd())}});
+ tile(6,()=>{for(const o of[-26,0,22])limb(256+o*.4,T,256+o*3,90+Math.abs(o)*2,13,3);for(let i=0;i<110;i++){const y=45+rnd()*330,w=30+150*Math.sin(Math.PI*clamp((y-20)/420));puff(256+(rnd()-.5)*2*w,y,18+16*rnd(),256,220,210,130,2.900,.2)}});
+ tile(7,()=>{for(const x of[165,205,305,340]){g.fillStyle=enc(0,0,.05);g.fillRect(x,400,17,108)}puff(255,330,118,255,330,170,1500,11,.45);puff(330,325,92,255,330,170,900,11,.45);puff(180,330,92,255,330,170,900,11,.45);g.fillStyle=enc(-.3,.2,.07);g.beginPath();g.ellipse(98,300,44,29,.6,0,7);g.fill();g.beginPath();g.ellipse(130,276,22,10,-.4,0,7);g.fill()});
+ const im=g.getImageData(0,0,cv.width,cv.height),d=im.data; // let leaf colour bleed under the empty parts, so edges have no dark rim
+ g.globalCompositeOperation='destination-over';for(const k of[2,4,8,16,32,64]){const m=document.createElement('canvas');m.width=cv.width/k;m.height=cv.height/k;m.getContext('2d').drawImage(cv,0,0,m.width,m.height);g.drawImage(m,0,0,cv.width,cv.height)}
+ g.fillStyle='rgb(128,150,110)';g.fillRect(0,0,cv.width,cv.height);{const e=g.getImageData(0,0,cv.width,cv.height).data;for(let i=0;i<d.length;i+=4)if(d[i+3]<250){d[i]=e[i];d[i+1]=e[i+1];d[i+2]=e[i+2]}}
+ texture(1,gl.CLAMP_TO_EDGE);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,cv.width,cv.height,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(d.buffer));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAX_LEVEL,6);gl.generateMipmap(gl.TEXTURE_2D);
+}
+
+/* ---------- shapes ---------- */
+const buffer=(d,t=gl.ARRAY_BUFFER)=>{const b=gl.createBuffer();gl.bindBuffer(t,b);gl.bufferData(t,d,gl.STATIC_DRAW);return b};
+const attrs=(list,stride,div=0)=>{let o=0;list.forEach((n,i)=>{gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,gl.FLOAT,false,stride*4,o*4);gl.vertexAttribDivisor(i,div);o+=n})};
+const seaMesh=(()=>{const X=110,Z=170,v=[],e=[];for(let j=0;j<=Z;j++)for(let i=0;i<=X;i++)v.push(i/X*2-1,4.2*Math.pow(26000/4.2,Math.pow(j/Z,1.150)));for(let j=Z-1;j>=0;j--)for(let i=0;i<X;i++){const a=j*(X+1)+i,b=a+X+1;e.push(a,a+1,b,b,a+1,b+1)}
+ const o=gl.createVertexArray();gl.bindVertexArray(o);buffer(new Float32Array(v));attrs([2],2);buffer(new Uint16Array(e),gl.ELEMENT_ARRAY_BUFFER);return{o,n:e.length}})();
+const none=gl.createVertexArray();
+
+/* ---------- journeys ----------
+   Each leg names its script in land/, which of its lines to follow, the window's side and the pace in metres a second.
+   cut: minutes of long tunnel left out. change: where you cross to the other window. turn: degrees the window looks ahead. sharp: how much further off the finer hills begin.
+   tops: heights where green turns to moor, moor to heather, and heather to rock. snow: the snow line for each month. */
+const JOURNEYS=[
+{id:'west',name:'West Highland Line',sub:'Fort William to Mallaig, then the ferry to Skye',a:'Fort William',b:'Armadale',lat:56.9,lon:-5.55,zone:'Europe/London',start:[0,10600],tops:[60,120,560],leaf:['#625f3a','#8d7341'],
+ legs:[{file:'west',kind:'train',v:9},{file:'west',kind:'boat',v:4.4,stops:[],places:[[0,'Mallaig'],[700,'Sound of Sleat'],[7500,'Armadale']]}],
+ build:{walls:['harl','harl','harl','harl','harl','harl','harl','cream','cream','stone'],roofs:['slate','slate','slate','slate','slate','slate','slate','slate','slate','rust'],church:'stone',shed:'shed',bridge:'concrete'}},
+{id:'settle',name:'Settle to Carlisle',sub:'Over the Yorkshire Dales and down the Eden valley',a:'Settle',b:'Carlisle',lat:54.5,lon:-2.6,zone:'Europe/London',start:[0,14800],cut:2,tops:[330,320,760],leaf:['#5b6638','#8c7a42'],snow:[620,620,700,2e3,2e3,2e3,2e3,2e3,2e3,2e3,1200,720],
+ pal:{moor:'#7f7a4a',tawny:'#8f7c4c',olive:'#66703a',green:'#5d7a38',crop:'#6d7f42',rock:'#8b8a80',town:'#6f7257'},legs:[{file:'settle',kind:'train',v:17}],
+ build:{big:['grit','sandst','stone','brick'],walls:['grit','grit','grit','stone','stone','sandst'],roofs:['slate','slate','slate','dark'],church:'grit',shed:'grit',bridge:'grit'}},
+{id:'bergen',name:'Bergen Line',sub:'Oslo to Bergen, over the roof of Norway',a:'Oslo',b:'Bergen',lat:60.4,lon:8,zone:'Europe/Oslo',start:[0,296800],cut:74,tops:[420,820,1250],leaf:['#625a3a','#8a7446'],snow:[180,180,300,650,1e3,1350,1700,1900,1600,1150,650,300],trees:[6,6,1,6,6],
+ pal:{olive:'#666a40',green:'#64753f',rock:'#77777a'},legs:[{file:'bergen',kind:'train',v:17,change:402330}],
+ build:{big:['cream','grey','brick','white','ochre','stucco'],walls:['red','red','white','white','white','ochre','cream'],roofs:['slate','dark','slate','tile','dark'],church:'white',shed:'red',bridge:'stone'}},
+{id:'flam',name:'Flåm and Nærøyfjord',sub:'Down the Flåm Railway, then a boat through the fjords',a:'Myrdal',b:'Gudvangen',lat:60.85,lon:7.1,zone:'Europe/Oslo',start:[0,2200],tops:[520,820,1200],leaf:['#625a3a','#8a7446'],snow:[330,330,450,750,1050,1400,1700,1900,1600,1150,750,420],trees:[6,6,1,6,1],
+ pal:{olive:'#666a40',green:'#61763f',rock:'#75767a'},legs:[{file:'flam',kind:'train',v:6.1},{file:'naeroy',kind:'boat',v:5.200,turn:64,sharp:1.350}],
+ build:{big:['white','red','grey'],walls:['red','white','white','white','ochre','timber'],roofs:['slate','dark','slate','tile'],church:'white',shed:'red',bridge:'stone'}},
+{id:'glacier',name:'Glacier Express',sub:'Zermatt to St. Moritz, over the Alps',a:'Zermatt',b:'St. Moritz',lat:46.6,lon:8.7,zone:'Europe/Zurich',start:[0,113500],cut:34,tops:[1500,1750,2250],leaf:['#666038','#93733a'],snow:[950,950,1150,1550,2100,2650,3050,3200,2900,2350,1700,1150],
+ pal:{olive:'#677040',green:'#5f7d3a',moor:'#80784c',rock:'#7d7d80',crop:'#6f8242'},legs:[{file:'glacier',kind:'train',side:-1,v:10},{file:'albula',kind:'train',side:-1,v:11}],
+ build:{big:['white','cream','grey','timber'],walls:['white','white','cream','timber','timber','dark'],roofs:['slate','slate','dark','grey'],church:'white',shed:'dark',bridge:'stone'}},
+{id:'coast',name:'Coast Starlight',sub:'Santa Barbara to San Luis Obispo, beside the Pacific',a:'Santa Barbara',b:'San Luis Obispo',lat:34.85,lon:-120.3,zone:'America/Los_Angeles',start:[0,44000],tops:[1,3e3,3e3],leaf:['#4b5632','#6d7044'],trees:[0,0,6,0,0],tall:.8,dry:[.4,.2,.12,.3,.65,.9,1,1,1,1,.95,.7],
+ pal:{moor:'#b0935a',tawny:'#b8975a',olive:'#9d8a54',green:'#8f8a50',heath:'#6d6a48',crop:'#75824a',town:'#8b8468',rock:'#a4947a',wet:'#7f7a50',moss:'#96895a',sand:'#d3c09a',broad:'#4d5230',mixed:'#454c2c'},wet:{moor:'#76803f',tawny:'#868544',olive:'#667a38',green:'#5f7f38'},legs:[{file:'coast',kind:'train',v:17,swell:.8}],
+ build:{big:['stucco','cream','white'],walls:['stucco','stucco','cream','white','ochre'],roofs:['tile','tile','tile','grey','dark'],church:'stucco',shed:'shed',bridge:'concrete'}},
+{id:'lofoten',name:'Hurtigruten, Lofoten',sub:'Stamsund to Stokmarknes, under the Lofoten Wall',a:'Stamsund',b:'Stokmarknes',lat:68.35,lon:14.5,zone:'Europe/Oslo',start:[0,24500],tops:[130,170,480],leaf:['#625a3a','#84704a'],snow:[90,90,130,280,520,900,2e3,2e3,1100,650,330,140],trees:[6,6,6,6,1],tall:.6,
+ pal:{olive:'#666a40',green:'#61713e',rock:'#6b6c72'},legs:[{file:'lofoten',kind:'boat',v:7.700,turn:30,sharp:1.900}],
+ build:{big:['white','red','grey'],walls:['red','red','red','white','white','ochre'],roofs:['slate','dark','slate','grey'],church:'white',shed:'red',bridge:'concrete'}}];
+let trip=JOURNEYS[0],leg=trip.legs[0];
+for(const t of JOURNEYS){t.trees=t.trees||[6,0,1,6,1];t.tall=t.tall||1;t.leaf=t.leaf.map(lin);for(const l of t.legs)l.side=l.side||1}
+
+/* ---------- the real country ----------
+   Metres east (x) and north (y) of the middle of the stretch. Heights are metres above the sea.
+   The files in land/ are made by geo/prep.py from survey data; see the credits in the page. */
+let D=null;
+// each stretch of country is a script of its own, so the page needs no network and holds one stretch at a time
+const loads=new Map();window.land=(name,b64)=>{const l=loads.get(name);if(!l)return;const s=atob(b64),raw=new Uint8Array(s.length);for(let i=0;i<raw.length;i++)raw[i]=s.charCodeAt(i);unpack(raw).then(l.ok,l.no)};
+function load(name){let l=loads.get(name);if(l)return l.p;for(const k of loads.keys())if(k!=leg.file)loads.delete(k);
+ l={};l.p=new Promise((ok,no)=>{l.ok=ok;l.no=no});l.p.catch(()=>loads.delete(name));loads.set(name,l);const e=document.createElement('script');e.src='land/'+name+'.js';e.onerror=()=>l.no(new Error('could not open '+name));e.onload=()=>e.remove();document.head.append(e);return l.p}
+async function unpack(raw){
+ const buf=await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer(),n=new DataView(buf).getUint32(0,true),head=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,n)));
+ const get=(k)=>{const[o,len,t]=head[k],T={u1:Uint8Array,i4:Int32Array}[t],a=buf.slice(4+n+o,4+n+o+len*T.BYTES_PER_ELEMENT);return new T(a)};
+ // heights were stored as differences, low bytes then high bytes
+ const heights=k=>{const p=get(k),N=p.length/2,h=new Int16Array(N);for(let i=0;i<N;i++){const u=p[i]|p[i+N]<<8;h[i]=(u>>>1)^-(u&1)}
+  for(let b=0;b<N;b+=1024)for(let y=0;y<32;y++)for(let x=0;x<32;x++){const i=b+y*32+x;h[i]+=x==0?(y?h[i-32]:0):y==0?h[i-1]:h[i-1]+h[i-32]-(h[i-33])}return h};
+ const slots=k=>{const a=get(k),s=new Int32Array(a.length).fill(-1);let n=0;a.forEach((v,i)=>{if(v)s[i]=n++});return s};
+ const m=head.meta,wb=get('nearW'),wn=wb.length/2,nw=new Uint16Array(wn);for(let i=0;i<wn;i++)nw[i]=wb[i]|wb[i+wn]<<8;
+ const D={near:{x0:m.near[0],y0:m.near[1],w:m.near[2],h:m.near[3],slot:slots('nearIdx'),H:heights('nearH'),C:get('nearC'),W:nw},far:{x0:m.far[0],y0:m.far[1],w:m.far[2],h:m.far[3],slot:slots('farIdx'),H:heights('farH'),C:get('farC')}};
+ const r=get('rail'),f=get('ferry');D.rail={n:m.railN,x:i=>r[i*4]/4,y:i=>r[i*4+1]/4,h:i=>r[i*4+2]/4,f:i=>r[i*4+3]};D.ferry={n:m.ferryN,x:i=>f[i*2]/4,y:i=>f[i*2+1]/4,h:()=>0,f:()=>0};
+ D.stops=m.stops;D.places=m.places;D.long=[];for(let i=0,a=-1;i<=m.railN;i++){const t=i<m.railN&&r[i*4+3]&1;if(t&&a<0)a=i;if(!t&&a>=0){D.long.push([a*10,i*10]);a=-1}}
+ // things sorted into 256 m squares
+ const put=(map,x,y,v)=>{const k=(x>>8)+','+(y>>8);let a=map.get(k);if(!a)map.set(k,a=[]);a.push(v)};
+ D.build=new Map();const b=get('build');for(let i=0;i<b.length;i+=7)put(D.build,b[i]/4,b[i+1]/4,[b[i]/4,b[i+1]/4,b[i+2]/10,b[i+3]/10,b[i+4]/10*Math.PI/180,b[i+5]/10,b[i+6]]);
+ D.pole=new Map();const p=get('pole');for(let i=0;i<p.length;i+=2)put(D.pole,p[i]/4,p[i+1]/4,[p[i]/4,p[i+1]/4]);
+ const lines=(k,step)=>{const a=get(k),out=new Map();for(let i=0;i<a.length;){const n=a[i],w=a[i+1];i+=2;for(let j=0;j<n-1;j++,i+=2){const x=a[i]/4,y=a[i+1]/4,X=a[i+2]/4,Y=a[i+3]/4,q=Math.max(1,Math.ceil(Math.hypot(X-x,Y-y)/step));for(let s=0;s<q;s++){const t=s/q,u=(s+1)/q;put(out,mix(x,X,(t+u)/2),mix(y,Y,(t+u)/2),[mix(x,X,t),mix(y,Y,t),mix(x,X,u),mix(y,Y,u),w])}}i+=2}return out};
+ D.road=lines('road',14);D.fence=lines('fence',12);
+ D.bed=new Map();for(let i=0;i<D.rail.n;i++){const k=(D.rail.x(i)>>6)+','+(D.rail.y(i)>>6);let a=D.bed.get(k);if(!a)D.bed.set(k,a=[]);a.push(i)}
+ return D}
+// one stored height, or null where the fine survey is not carried
+const fine=(i,j)=>{const g=D.near;if(i<0||j<0)return null;const a=i>>5,b=j>>5;if(a>=g.w||b>=g.h)return null;const s=g.slot[b*g.w+a];return s<0?null:g.H[s*1024+((j&31)<<5)+(i&31)]/4};
+const coarse=(i,j)=>{const g=D.far;if(i<0||j<0)return-6;const a=i>>5,b=j>>5;if(a>=g.w||b>=g.h)return-6;const s=g.slot[b*g.w+a];return s<0?-6:g.H[s*1024+((j&31)<<5)+(i&31)]};
+function farH(x,y){const g=D.far,u=(x-g.x0)/80,v=(y-g.y0)/80,i=Math.floor(u),j=Math.floor(v),a=u-i,b=v-j;return mix(mix(coarse(i,j),coarse(i+1,j),a),mix(coarse(i,j+1),coarse(i+1,j+1),a),b)}
+const cub=(a,b,c,d,t)=>b+.5*t*(c-a+t*(2*a-5*b+4*c-d+t*(3*(b-c)+d-a)));
+function nearHt(x,y){const g=D.near,u=(x-g.x0)/25,v=(y-g.y0)/25,i=Math.floor(u),j=Math.floor(v),a=u-i,b=v-j,r=[];
+ for(let q=-1;q<3;q++){const A=fine(i-1,j+q),B=fine(i,j+q),C=fine(i+1,j+q),E=fine(i+2,j+q);if(A===null||B===null||C===null||E===null)return farH(x,y);r.push(cub(A,B,C,E,a))}return cub(...r,b)}
+// what covers the ground: 0 grass and moor, 1 broadleaf, 2 conifer, 3 mixed, 4 scrub, 5 crops, 6 built up, 7 rock, 8 water, 9 marsh, 10 moss, 11 beach
+function cover(x,y){const g=D.near,i=Math.floor((x-g.x0)/12.5+.5),j=Math.floor((y-g.y0)/12.5+.5);if(i>=0&&j>=0){const a=i>>6,b=j>>6;if(a<g.w&&b<g.h){const s=g.slot[b*g.w+a];if(s>=0)return g.C[s*4096+((j&63)<<6)+(i&63)]}}
+ const f=D.far,p=Math.floor((x-f.x0)/80+.5),q=Math.floor((y-f.y0)/80+.5);if(p<0||q<0)return 8;const a=p>>5,b=q>>5;if(a>=f.w||b>=f.h)return 8;const s=f.slot[b*f.w+a];return s<0?8:f.C[s*1024+((q&31)<<5)+(p&31)]}
+// the height of the nearest water, or null
+function level(x,y){const g=D.near,i=Math.floor((x-g.x0)/25+.5),j=Math.floor((y-g.y0)/25+.5);if(i>=0&&j>=0){const a=i>>5,b=j>>5;if(a<g.w&&b<g.h){const s=g.slot[b*g.w+a];if(s>=0){const v=g.W[s*1024+((j&31)<<5)+(i&31)];return v?(v-4)/4:null}}}
+ if(cover(x,y)!=8)return null;const h=farH(x,y);return h<1?0:h}
+function track(x,y){let best=1e9,at=0;const a=x>>6,b=y>>6,R=D.rail;for(let p=-1;p<2;p++)for(let q=-1;q<2;q++){const l=D.bed.get((a+p)+','+(b+q));if(l)for(const i of l){const d=(R.x(i)-x)**2+(R.y(i)-y)**2;if(d<best){best=d;at=i}}}
+ if(best>1e8)return null;const j=at+(at<R.n-1&&(at==0||((x-R.x(at))*(R.x(at+1)-R.x(at-1))+(y-R.y(at))*(R.y(at+1)-R.y(at-1)))>0)?1:-1),dx=R.x(j)-R.x(at),dy=R.y(j)-R.y(at),t=clamp(((x-R.x(at))*dx+(y-R.y(at))*dy)/(dx*dx+dy*dy||1));
+ return{d:Math.hypot(x-R.x(at)-dx*t,y-R.y(at)-dy*t),h:mix(R.h(at),R.h(j),t),f:R.f(at),left:(R.x(Math.min(at+1,R.n-1))-R.x(Math.max(at-1,0)))*(y-R.y(at))-(R.y(Math.min(at+1,R.n-1))-R.y(Math.max(at-1,0)))*(x-R.x(at))>0}}
+// ground height. `near` adds the lumps a 30 m survey can't see, and the shelf the line runs on
+function ground(x,y,near,bed){let h=nearHt(x,y);if(!near)return h;const l=level(x,y),dry=l===null?1:ss(.3,2.500,h-l);
+ h+=dry*(3.200*(fbm(x/34,y/34,41,4)-.5)+.6*(vn(x/6,y/6,44)-.5));
+ if(bed){const t=track(x,y);if(t&&t.d<70){if(t.f==0){h=mix(Math.min(h,t.h-.9+Math.max(0,t.d-6)*.34),h,ss(22,70,t.d));h=mix(t.h-1.050,h,ss(4,24,t.d))}else if(t.f&2)h=Math.min(h,t.h-3.500)}}return h}
+
+const OWN={moor:lin('#86754c'),tawny:lin('#98754a'),olive:lin('#6b6c40'),green:lin('#66743f'),heath:lin('#5f4b3c'),crop:lin('#7a8048'),town:lin('#77745a'),rock:lin('#7e7b74'),wet:lin('#77683f'),moss:lin('#7d7a48'),sand:lin('#d8cdb0'),broad:lin('#594a2b'),pine:lin('#2c3a27'),mixed:lin('#44442a'),ice:lin('#b9c7d2')};
+let PAL=OWN,snowL=9e3;
+function paint(x,y,h,flat,cell,o){const T=trip.tops,c=cover(x,y),a=fbm(x/210,y/210,46,3),b=vn(x/60,y/60,47);let p;
+ switch(c){case 1:p=PAL.broad;break;case 2:p=PAL.pine;break;case 3:p=PAL.mixed;break;case 4:p=mix3(PAL.heath,PAL.moor,b*.6);break;case 5:p=PAL.crop;break;case 6:p=mix3(PAL.town,PAL.green,b);break;case 7:p=PAL.rock;break;case 9:p=mix3(PAL.wet,PAL.olive,b);break;case 10:p=mix3(PAL.moss,PAL.moor,a);break;case 11:p=PAL.sand;break;case 12:p=PAL.ice;break;
+  default:p=mix3(mix3(PAL.olive,PAL.moor,ss(.35,.6,a)),PAL.tawny,ss(.5,.75,b)*.7);p=mix3(p,PAL.green,ss(T[0],T[0]*.17,h)*ss(.35,.65,vn(x/170,y/170,48))*.75);p=mix3(p,PAL.heath,ss(T[1],T[1]+300,h)*ss(.4,.65,b*.5+a*.5)*.75)}
+ const steep=1-flat;if(c!=2)p=mix3(p,PAL.rock,Math.max(ss(.15,.34,steep+.14*(b-.5))*.8,ss(T[2],T[2]+420,h+160*(a-.5))*.8));
+ const l=cell<=32?level(x,y):null;if(l!==null&&h<l+1.300)p=mix3(h<l?PAL.wet.map(v=>v*.5):PAL.rock.map(v=>v*.62),p,ss(-.2,1.300,h-l)*(c==11?1:.9));
+ o[0]=p[0];o[1]=p[1];o[2]=p[2];o[3]=c==8?0:c==12?1:ss(snowL-70,snowL+230,h+260*(a-.5)+130*(b-.5))*(1-ss(.20,.42,steep+.12*(b-.5))*.85)*(c==2||c==3||c==1?.72:1)*(l!==null&&h<l+1?0:1)}
+
+/* ---------- squares of country, finer as they come nearer ---------- */
+const CELLS=32,TOP=7,side=l=>256*2**l,share=d=>Math.min(1,Math.max(.03,(330/Math.max(d,1))**1.150));
+const tiles=new Map();
+function*tile(l,I,J){
+ const S=side(l),x0=I*S,y0=J*S,c=S/CELLS,n=CELLS+3,near=l<=2;let bed=false;
+ if(l<=2){const m=Math.ceil(S/64);out:for(let a=-1;a<=m;a++)for(let b=-1;b<=m;b++)if(D.bed.has((x0/64+a)+','+(y0/64+b))){bed=true;break out}}
+ yield;const hs=new Float32Array(n*n);let lo=1e9,hi=-1e9;
+ for(let j=0;j<n;j++){for(let i=0;i<n;i++){let x=x0+(i-1)*c,y=y0+(j-1)*c,h=l<=5?ground(x,y,near,bed):farH(x,y);if(l>2){const w=level(x,y);if(w!==null)h=Math.min(h,w-(l>3?5:1.500))}hs[j*n+i]=h;if(h<lo)lo=h;if(h>hi)hi=h}if(l<=2||j%4==0)yield}
+ const v=[],o=[0,0,0,0],N=CELLS+1;
+ for(let j=0;j<N;j++){for(let i=0;i<N;i++){const k=(j+1)*n+i+1,nx=(hs[k-1]-hs[k+1])/(2*c),ny=(hs[k-n]-hs[k+n])/(2*c),q=1/Math.hypot(nx,ny,1),x=x0+i*c,y=y0+j*c;paint(x,y,hs[k],q,c,o);v.push(i*c,hs[k],j*c,nx*q,ny*q,o[0],o[1],o[2],o[3])}if(j%4==0)yield}
+ // a skirt round the edge hides the join with coarser squares
+ for(let e=0;e<4;e++)for(let i=0;i<N;i++){const k=(e==0?i:e==1?CELLS*N+i:e==2?i*N:i*N+CELLS)*9;v.push(v[k],v[k+1]-c*.8-1,v[k+2],...v.slice(k+3,k+9))}
+ // water
+ const w=[];if(hi>-90)for(let j=0;j<CELLS;j++){for(let i=0;i<CELLS;i++){const L=[[0,0],[1,0],[1,1],[0,1]].map(([a,b])=>level(x0+(i+a)*c,y0+(j+b)*c));if(L.every(q=>q===null)||![[0,0],[1,0],[1,1],[0,1]].some(([a,b])=>cover(x0+(i+a)*c,y0+(j+b)*c)==8))continue;const m=Math.max(...L.filter(q=>q!==null));if(Math.min(hs[(j+1)*n+i+1],hs[(j+1)*n+i+2],hs[(j+2)*n+i+1],hs[(j+2)*n+i+2])>m+.2)continue;
+   const p=[[0,0],[1,0],[1,1],[0,1]].map(([a,b],t)=>[(i+a)*c,L[t]===null?m:L[t],(j+b)*c]);w.push(...p[0],...p[1],...p[2],...p[0],...p[2],...p[3])}if(j%4==0)yield}
+ yield;
+ const s=[],lamp=[],G=[];const wetAt=(x,y,h)=>{const q=level(x,y);return q!==null&&h<q+.35};
+ const plant=(x,y,h,t,a,r)=>{const g=ground(x,y,near,bed);if(!wetAt(x,y,g)){const i=clamp(Math.round((x-x0)/c),0,CELLS)+1,k=(clamp(Math.round((y-y0)/c),0,CELLS)+1)*n+i;s.push(x-x0,g-h*.03,y-y0,h,t,a,r,(hs[k+1]-hs[k-1])/(2*c),(hs[k+n]-hs[k-n])/(2*c))}};
+ if(l<=4){ // woods: every tree has a rank, and the low ranks stay when far away
+  const g=11,most=l==0?1:share(S*.5),q=Math.round(S/g),a0=Math.ceil(x0/g),b0=Math.ceil(y0/g);let k=0;
+  for(let b=b0;b*g<y0+S;b++)for(let a=a0;a*g<x0+S;a++){const r=hash(a,b,50);if(!(++k&127))yield;if(r>most)continue;const x=(a+.9*hash(a,b,51)-.45)*g,y=(b+.9*hash(a,b,52)-.45)*g,k2=cover(x,y),u=hash(a,b,53),z=hash(a,b,54);let t=-1,h=0;
+   if(k2==1||k2==3&&u<.5){t=trip.trees[Math.floor(z*5)];h=(6+6*hash(a,b,55))*trip.tall}else if(k2==2||k2==3){t=3;h=9+8*hash(a,b,55)}else if(k2==4&&u<.75){t=4;h=1+1.500*z}else if(k2==0&&u<.045){t=z<.5?6:4;h=z<.5?4+4*z:1.500}else if((k2==5||k2==6)&&u<.10){t=z<.6?1:4;h=t==4?1.800:7+4*z}
+   if(t<0)continue;if(l<=2){const e=track(x,y);if(e&&e.d<34&&(e.d<15||(t!=4&&hash(a,b,56)<ss(34,14,e.d)*.75)||e.f&2&&e.d<22))continue}plant(x,y,h,t,hash(a,b,57),r)}}
+ if(bed&&l<=1){ // the bank beside the line
+  const R=D.rail;for(let i=1;i<R.n-1;i++){const x=R.x(i),y=R.y(i);if(x<x0-40||x>x0+S+40||y<y0-40||y>y0+S+40||R.f(i))continue;if(i%2==0)yield;const dx=R.x(i+1)-x,dy=R.y(i+1)-y,q=1/Math.hypot(dx,dy);
+   for(let e=0;e<(l?80:300);e++){const u=hash(i,e,58),d=6.500+17*u*u,t=hash(i,e,59),px=x+dx*t-dy*q*d,py=y+dy*t+dx*q*d;if(px<x0||px>=x0+S||py<y0||py>=y0+S)continue;const k2=cover(px,py);if(k2==8||k2==11)continue;const z=hash(i,e,60);if(z>=.018)continue;
+    if(d>9)plant(px,py,.7+.8*hash(i,e,62),4,hash(i,e,63),0)}}}
+ // what people have built
+ const buckets=function*(map){const m=S/256;for(let a=0;a<m;a++)for(let b=0;b<m;b++){const r=map.get((I*m+a)+','+(J*m+b));if(r)yield*r}};
+ const face=(a,b,c2,d,n2,k,m,u=0,z=0)=>{const P=[[a,0,0],[b,u,0],[c2,u,z],[a,0,0],[c2,u,z],[d,0,z]];for(const[p,U,V]of P)G.push(p[0]-x0,p[1],p[2]-y0,...n2,...k,m,U,V)};
+ // a box set at an angle: along ax, across ay
+ const box=(x,y,an,L,B,z0,z1,k,m=0,top=true)=>{const ca=Math.cos(an),sa=Math.sin(an),p=(u,v,z)=>[x+u*ca-v*sa,z,y+u*sa+v*ca];const a=L/2,b=B/2,q=(u,v)=>[u*ca-v*sa,0,u*sa+v*ca],H=z1-z0;
+  face(p(-a,-b,z0),p(a,-b,z0),p(a,-b,z1),p(-a,-b,z1),q(0,-1),k,m,L,H);face(p(a,b,z0),p(-a,b,z0),p(-a,b,z1),p(a,b,z1),q(0,1),k,m,L,H);face(p(a,-b,z0),p(a,b,z0),p(a,b,z1),p(a,-b,z1),q(1,0),k,m,B,H);face(p(-a,b,z0),p(-a,-b,z0),p(-a,-b,z1),p(-a,b,z1),q(-1,0),k,m,B,H);if(top)face(p(-a,-b,z1),p(a,-b,z1),p(a,b,z1),p(-a,b,z1),[0,1,0],k,0)};
+ if(l<=3){
+  for(const[x,y,L,B,an,H,kind]of buckets(D.build)){yield;const e=l<=1?track(x,y):null;if(e&&e.d<Math.min(L,B)/2+(H>5?20:11))continue;const g=ground(x,y,near,bed);if(wetAt(x,y,g))continue;const r=hash(x*4,y*4,70),ca=Math.cos(an),sa=Math.sin(an),p=(u,v,z)=>[x+u*ca-v*sa,z,y+u*sa+v*ca],frost=ss(snowL-70,snowL+200,g),big=kind==2,ch=kind==1,small=L*B<35;
+   const B2=trip.build,wall=ch?B2.church:big?(r<.4?SOLID.sheet:B2.big[Math.floor(r*13.7%1*B2.big.length)]):small?B2.shed:B2.walls[Math.floor(r*B2.walls.length)],roof=(big?SOLID.sheet:B2.roofs[Math.floor(r*7.13%1*B2.roofs.length)]).map((v,i)=>mix(v,[.56,.61,.68][i],frost*.92)),base=Math.min(g,...[[1,1],[1,-1],[-1,1],[-1,-1],[1,0],[-1,0]].map(([u,v])=>{const q=p(u*L/2,v*B/2,0);return ground(q[0],q[2],near,bed)}))-1,E=g+H*(small?.8:.72),rise=Math.min((big?.2:ch?1.050:.78)*B/2,ch?6:3.400),a=L/2,b=B/2,o2=.3;
+   box(x,y,an,L,B,base,E,wall,small?0:1,false);
+   for(const s2 of[-1,1]){const n3=[s2*ca,0,s2*sa];const A=p(s2*a,-b,E),Q=p(s2*a,b,E),T=p(s2*a,0,E+rise);face(A,Q,T,T,n3,wall,0);const rn=1/Math.hypot(rise,b),nn=[-sa*s2*rise*rn,b*rn,ca*s2*rise*rn];face(p(-a-o2,s2*(b+o2),E-.2),p(a+o2,s2*(b+o2),E-.2),p(a+o2,0,E+rise+.05),p(-a-o2,0,E+rise+.05),nn,roof,0)}
+   if(!big&&!ch&&L>8)for(const s2 of[-1,1])if(hash(x,y,71+s2)<.75)box(...[p(s2*(a-.7),0,0)].map(q=>[q[0],q[2]])[0],an,1,.7,E+rise-.6,E+rise+1,wall);
+   if(ch)box(...[p(a-1,0,0)].map(q=>[q[0],q[2]])[0],an,1.600,1.200,E+rise-.5,E+rise+2.600,wall);
+   if(!small&&r*7.3%1<.6)lamp.push(x-x0,g+2.200,y-y0,big?1.100:.8,1,.64,.30,0)}
+  if(l<=2)for(const[x,y,X,Y,w2]of buckets(D.road)){yield;const L=Math.hypot(X-x,Y-y)||1,nx=-(Y-y)/L*w2/20,ny=(X-x)/L*w2/20,q=(a,b)=>[a,Math.max(ground(a,b,near,bed),(level(a,b)??-9)+.8)+.35*(l+1),b];face(q(x-nx,y-ny),q(X-nx,Y-ny),q(X+nx,Y+ny),q(x+nx,y+ny),[0,1,0],SOLID.road.map((v,i)=>mix(v,[.42,.45,.50][i],.75*ss(snowL-70,snowL+230,ground(x,y,near,bed)))),0)}
+  if(l<=1)for(const[x,y]of buckets(D.pole)){const g=ground(x,y,near,bed),e=track(x,y);if(e&&e.d<4)continue;box(x,y,hash(x,y,72)*3,.24,.24,g-1,g+8.600,SOLID.wood);box(x,y,hash(x,y,72)*3,1.700,.12,g+7.900,g+8.050,SOLID.wood)}
+  if(l==0)for(const[x,y,X,Y,wl]of buckets(D.fence)){yield;const L=Math.hypot(X-x,Y-y)||1,an=Math.atan2(Y-y,X-x),e=track(x,y);if(e&&e.d<5)continue;if(wl){const g=ground(x,y,near,bed),h=ground(X,Y,near,bed),nx=-(Y-y)/L,ny=(X-x)/L,q=(k,s,z)=>k?[X+nx*s,h+z,Y+ny*s]:[x+nx*s,g+z,y+ny*s],K2=trip.build.bridge;for(const s of[-.26,.26])face(q(0,s,-.6),q(1,s,-.6),q(1,s*.7,1.150),q(0,s*.7,1.150),[Math.sign(s)*nx,.15,Math.sign(s)*ny],K2,0);face(q(0,-.18,1.150),q(1,-.18,1.150),q(1,.18,1.150),q(0,.18,1.150),[0,1,0],K2,0)}else for(let k=0;k<Math.ceil(L/3);k++){const t=(k+.5)/Math.ceil(L/3),a=mix(x,X,t),b=mix(y,Y,t),g=ground(a,b,near,bed);box(a,b,an,.11,.11,g-.3,g+1.150,SOLID.wood)}}
+  // long bridges on the line, Glenfinnan above all
+  if(l<=2){const R=D.rail;for(let i=1;i<R.n-1;i++){if(!(R.f(i)&2))continue;const x=R.x(i),y=R.y(i);if(x<x0||x>=x0+S||y<y0||y>=y0+S)continue;const an=Math.atan2(R.y(i+1)-R.y(i-1),R.x(i+1)-R.x(i-1)),h=R.h(i),g=ground(x,y,near,true);box(x,y,an,10.400,5.400,h-1.900,h-.7,trip.build.bridge);for(const s2 of[-1,1])box(x-Math.sin(an)*s2*2.600,y+Math.cos(an)*s2*2.600,an,10.400,.3,h-.8,h+.25,trip.build.bridge);
+    if(g<h-6){box(x,y,an,i%3==0?10:2.600,i%3==0?.01:4.400,h-3.200,h-1.900,trip.build.bridge);if(i%3!=2||true)if((i%3)==1)box(x,y,an,2.200,4.200,g-2,h-2.500,trip.build.bridge);for(const s2 of[-1,1])box(x-Math.sin(an)*s2*2.200,y+Math.cos(an)*s2*2.200,an,10.200,.5,h-3-(i%3==1?2.600:.5),h-1.900,trip.build.bridge)}}}
+  // the Glenfinnan Monument, from its grid reference
+  const[mx,my]=MONUMENT;if(trip.id=='west'&&mx>=x0&&mx<x0+S&&my>=y0&&my<y0+S){const g=ground(mx,my,near,bed);for(const an of[0,.785]){box(mx,my,an,4,4,g-2,g+3,SOLID.stone);box(mx,my,an,2.900,2.900,g+3,g+15.500,SOLID.stone);box(mx,my,an,3.500,3.500,g+15.500,g+16.200,SOLID.stone)}box(mx,my,0,.6,.5,g+16.200,g+18.200,SOLID.stone)}
+ }
+ yield;const bufs=[],vao=(d,a,st,div)=>{const o2=gl.createVertexArray();gl.bindVertexArray(o2);bufs.push(buffer(new Float32Array(d)));attrs(a,st,div);return o2};
+ const T={l,I,J,x0,y0,S,hi,bufs,o:vao(v,[3,2,4],9),sn:s.length/9,wn:w.length/3,gn:G.length/12,ln:lamp.length/8};gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,indexBuf);
+ yield;if(T.sn){// low ranks first, so a far square can draw only the start of its list
+  const o3=Array.from({length:T.sn},(_,i)=>i).sort((a,b)=>s[a*9+6]-s[b*9+6]);yield;const z=new Float32Array(s.length);T.rank=new Float32Array(T.sn);o3.forEach((a,b)=>{for(let k=0;k<9;k++)z[b*9+k]=s[a*9+k];T.rank[b]=s[a*9+6]});yield;T.so=vao(z,[4,3,2],9,1)}if(T.wn)T.wo=vao(w,[3],3);if(T.gn)T.go=vao(G,[3,3,4,2],12);if(T.ln)T.lo=vao(lamp,[4,4],8);gl.bindVertexArray(null);return T}
+const MONUMENT=[3902.8,-5639.1];
+const SOLID=Object.fromEntries(Object.entries({harl:'#d9d4c6',cream:'#cfc09c',stone:'#8b867a',sheet:'#8c9290',shed:'#6b6253',slate:'#4a4c50',rust:'#7a4a38',road:'#5a5a5a',wood:'#5e5142',concrete:'#a39f92',grit:'#8f8672',red:'#692d23',ochre:'#b98a45',brick:'#8a5442',white:'#dcdad2',timber:'#6e4a30',dark:'#4a3527',tile:'#9a5638',stucco:'#e2d6bd',sandst:'#a5705a',grey:'#6f7276'}).map(([k,v])=>[k,lin(v)]));
+for(const t of JOURNEYS){const b=t.build;b.walls=b.walls.map(k=>SOLID[k]);b.big=(b.big||['harl']).map(k=>SOLID[k]);b.roofs=b.roofs.map(k=>SOLID[k]);for(const k of['church','shed','bridge'])b[k]=SOLID[b[k]]}
+const index=(()=>{const a=[],N=CELLS+1;for(let r=0;r<CELLS;r++)for(let c=0;c<CELLS;c++){const i=r*N+c,j=i+N;a.push(i,i+1,j,j,i+1,j+1)}
+ for(let e=0;e<4;e++)for(let i=0;i<CELLS;i++){const k=q=>e==0?q:e==1?CELLS*N+q:e==2?q*N:q*N+CELLS,b=N*N+e*N+i;a.push(k(i),k(i+1),b,b,k(i+1),b+1)}return new Uint16Array(a)})();
+gl.bindVertexArray(null);const indexBuf=buffer(index,gl.ELEMENT_ARRAY_BUFFER);
+const jobs=new Map(),drop=t=>{t.bufs.forEach(b=>gl.deleteBuffer(b));for(const k of['o','so','wo','go','lo'])if(t[k])gl.deleteVertexArray(t[k])};
+const cam={x:0,y:0,h:0,r:[1,0],f:[0,1]};
+// is a square inside the view, widened by `more`?
+function facing(x0,y0,S,more){const R=S*.7072,dx=x0+S/2-cam.x,dy=y0+S/2-cam.y,z=dx*cam.f[0]+dy*cam.f[1];if(z<-R)return false;const x=dx*cam.r[0]+dy*cam.r[1];for(const s of[-1,1]){const t=view.look*(more?0:1)+s*(view.tanF[0]*1.030+(more?view.reach+more:0)),q=1/Math.hypot(1,t);if(s*(x-t*z)*q>R+8)return false}return true}
+let shown=[],waiting=0;
+function lay(ms){
+ const need=[];shown=[];const now=time;
+ const walk=(l,I,J)=>{const S=side(l),x0=I*S,y0=J*S;if(!facing(x0,y0,S,.22))return;const dx=Math.max(x0-cam.x,0,cam.x-x0-S),dy=Math.max(y0-cam.y,0,cam.y-y0-S),d=Math.hypot(dx,dy);if(d>44000)return;
+  const k=l+','+I+','+J,t=tiles.get(k),kids=[[0,0],[1,0],[0,1],[1,1]].map(([a,b])=>[l-1,I*2+a,J*2+b]);
+  if(t)t.used=now;
+  if(l>0&&d<S*(l<3?1.150:1.300*(leg.sharp||1))){let ok=true;for(const q of kids){const s=side(q[0]);if(facing(q[1]*s,q[2]*s,s,.22)&&!whole(...q)){ok=false}}
+   if(ok||!t){for(const q of kids)walk(...q);if(ok||!t)return}else for(const q of kids)seek(...q)}
+  if(!t&&l>0&&whole(l,I,J)){for(const q of kidsOf(l,I,J))draws(...q)}
+  if(t){if(facing(x0,y0,S,0))shown.push([d,t])}else need.push([d+(facing(x0,y0,S,0)?0:3000),k,l,I,J,facing(x0,y0,S,0)?1:0])};
+ const kidsOf=(l,I,J)=>[[0,0],[1,0],[0,1],[1,1]].map(([a,b])=>[l-1,I*2+a,J*2+b]).filter(q=>facing(q[1]*side(q[0]),q[2]*side(q[0]),side(q[0]),.22));
+ const whole=(l,I,J)=>tiles.has(l+','+I+','+J)||l>0&&tiles.size>0&&kidsOf(l,I,J).every(q=>whole(...q));
+ const draws=(l,I,J)=>{const S=side(l),t=tiles.get(l+','+I+','+J);if(t){t.used=now;if(facing(I*S,J*S,S,0))shown.push([Math.hypot(Math.max(I*S-cam.x,0,cam.x-I*S-S),Math.max(J*S-cam.y,0,cam.y-J*S-S)),t])}else for(const q of kidsOf(l,I,J))draws(...q)};
+ const seek=(l,I,J)=>{const S=side(l);if(!facing(I*S,J*S,S,.22))return;const k=l+','+I+','+J,t=tiles.get(k);const dx=Math.max(I*S-cam.x,0,cam.x-I*S-S),dy=Math.max(J*S-cam.y,0,cam.y-J*S-S);if(t)t.used=now;else need.push([500+Math.hypot(dx,dy)+(facing(I*S,J*S,S,0)?0:3000),k,l,I,J,0])};
+ const S=side(TOP),R=2;for(let a=-R;a<=R;a++)for(let b=-R;b<=R;b++)walk(TOP,Math.floor(cam.x/S)+a,Math.floor(cam.y/S)+b);
+ shown.sort((a,b)=>a[0]-b[0]);need.sort((a,b)=>a[0]-b[0]);const keep=new Set(need.map(q=>q[1])),done=new Set();for(const k of jobs.keys())if(!keep.has(k))jobs.delete(k);
+ const end=performance.now()+ms;waiting=need.length;urgent=need.reduce((n,q)=>n+q[5],0);
+ for(const[,k,l,I,J,q5]of need){if(done.has(k))continue;done.add(k);let g=jobs.get(k);if(!g)jobs.set(k,g=tile(l,I,J));let n;do n=g.next();while(!n.done&&performance.now()<end);if(n.done){jobs.delete(k);n.value.used=now;tiles.set(k,n.value);waiting--;if(q5)urgent--}if(performance.now()>=end)break}
+ for(const[k,t]of tiles)if(now-t.used>12){drop(t);tiles.delete(k)}}
+
+/* ---------- light through the day ---------- */
+const DAY=[ // height of the sun, then zenith, horizon, glow, cloud, cloud shade, direct light, ambient
+ [-18,'#050813','#141d31','#000000','#1c2437','#0b101d',[.05,.065,.10],[.045,.06,.105]],
+ [-9,'#0d1634','#3a3a58','#3a1a18','#2d3049','#161b30',[.03,.04,.06],[.075,.09,.15]],
+ [-4,'#22356b','#8f7483','#8c4a2c','#7d5a6c','#343a5c',[.05,.04,.05],[.17,.17,.25]],
+ [0,'#3f5b98','#e3a582','#d8622c','#ee9a78','#66607f',[.55,.25,.12],[.34,.30,.37]],
+ [5,'#5a83bd','#f1cda0','#e8984a','#ffd3a2','#8f8ba2',[1.250,.74,.38],[.44,.43,.48]],
+ [14,'#5490cb','#d6dfdf','#c9a26a','#fff2df','#a9b3c3',[1.150,.95,.68],[.46,.51,.57]],
+ [50,'#3a7cc4','#bdd8e8','#8f8a78','#ffffff','#b4c0cf',[1.100,1.020,.86],[.48,.56,.66]]].map(r=>r.map((v,i)=>i>0&&i<6?lin(v):v));
+// where the sun stands over the journey, by the clock there. Good to a fraction of a degree.
+// The day is today, or in the far north in winter the nearest day when the sun climbs above the hills
+let sky={ahead:0,day:0,month:0};
+function almanac(){const d=new Date();let ahead=0;const base=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5-10957.5;
+ const off=n=>{try{const q=new Date((n+10957.5)*864e5+432e5),p=new Intl.DateTimeFormat('en-GB',{timeZone:trip.zone,hour:'2-digit',hourCycle:'h23'}).format(q);return(+p-12+36)%24-12}catch(e){return Math.round(trip.lon/15)}};
+ const noon=n=>90-Math.abs(trip.lat-23.44*Math.sin((n-79)*2*Math.PI/365.25));let n=base,doy=((base%365.25)+365.25+.5)%365.25,k=0;while(noon(doy+k)<5&&Math.abs(k)<120)k=k>0?-k:1-k;
+ n+=k;ahead=off(n);const e=new Date((n+10957.5)*864e5);sky={ahead,day:n,month:e.getUTCMonth()+(e.getUTCDate()-15)/30}}
+function sunAt(t){const n=sky.day+(t-sky.ahead)/24,r=Math.PI/180,g=(357.528+.9856003*n)*r,lam=(280.46+.9856474*n+1.915*Math.sin(g)+.02*Math.sin(2*g))*r,e=23.439*r,
+ ra=Math.atan2(Math.cos(e)*Math.sin(lam),Math.cos(lam)),dec=Math.asin(Math.sin(e)*Math.sin(lam)),h=((18.697374558+24.06570982441908*n)*15+trip.lon)*r-ra,f=trip.lat*r;
+ return{el:Math.asin(Math.sin(f)*Math.sin(dec)+Math.cos(f)*Math.cos(dec)*Math.cos(h))/r,az:Math.atan2(-Math.sin(h),Math.tan(dec)*Math.cos(f)-Math.sin(f)*Math.cos(h))}}
+// colours and snow for the time of year
+const yearly=a=>{const m=(sky.month+12)%12,i=Math.floor(m);return mix(a[i],a[(i+1)%12],m-i)};
+function season(){almanac();snowL=trip.snow?yearly(trip.snow):9e3;PAL={...OWN};for(const k in trip.pal||{})PAL[k]=lin(trip.pal[k]);if(trip.dry){const d=yearly(trip.dry);for(const k in trip.wet)PAL[k]=mix3(lin(trip.wet[k]),PAL[k],d)}}
+function sunset(){for(let t=12.5;t<24;t+=.05)if(sunAt(t).el<-.3)return t;return 21}
+function light(t,rain){
+ const{el,az}=sunAt(t);let i=0;while(i<DAY.length-2&&el>DAY[i+1][0])i++;
+ const k=clamp((el-DAY[i][0])/(DAY[i+1][0]-DAY[i][0])),p=DAY[i].slice(1).map((v,j)=>mix3(v,DAY[i+1][j+1],k));
+ const dir=(a,e)=>{const x=Math.sin(a)*Math.cos(e),y=Math.cos(a)*Math.cos(e);return[x*cam.r[0]+y*cam.r[1],Math.sin(e),x*cam.f[0]+y*cam.f[1]]},sun=dir(az,el*Math.PI/180),moon=dir(3.45,.22),night=ss(-5,-11,el),dawn=t<12?ss(9,1,Math.abs(el)):0;
+ let[zen,hor,glow,cloud,shade,Lc,amb]=p;
+ if(dawn){hor=mix3(hor,[hor[0]*.96,hor[1]*.92,hor[2]*1.250],dawn);cloud=mix3(cloud,[cloud[0]*.98,cloud[1]*.9,cloud[2]*1.250],dawn);glow=mix3(glow,[glow[0]*.85,glow[1]*.9,glow[2]*1.700],dawn)}
+ if(rain){const g=v=>{const l=v[0]*.3+v[1]*.5+v[2]*.2;return[l*.94,l*.99,l*1.060]},gr=v=>mix3(v,g(v).map(x=>x*.62),rain*.86);hor=gr(hor);zen=mix3(zen,g(hor).map(x=>x*.8),rain*.85);cloud=mix3(cloud,g(hor).map(x=>x*1.050),rain*.85);shade=mix3(shade,g(hor).map(x=>x*.62),rain*.85);glow=glow.map(x=>x*(1-rain*.85));Lc=Lc.map(x=>x*(1-rain*.88));amb=mix3(amb,g(amb).map(x=>x*.92),rain*.7)}
+ return{sun,moon,night:night*(1-rain),stars:ss(-6,-14,el)*(1-rain),L:el>-4?sun:moon,Lc,amb,cZen:zen,cHor:hor,cGlow:glow,cCloud:cloud,cShade:shade,lamps:ss(3,-3,el)+rain*.35*ss(20,4,el),cover:mix(.36,.95,rain),rainy:rain,
+  fogD:mix(.000034,.00026,rain)*(1+dawn*.5),mist:clamp(.10+.5*dawn+.22*ss(6,-2,el)+rain*.3,0,.9)}}
+
+/* ---------- state ---------- */
+const KEY='slow-window-4';let saved={};try{saved=JSON.parse(localStorage.getItem(KEY));if(!saved){saved=JSON.parse(localStorage.getItem('slow-window-3'))||{};delete saved.hour}/* 3.0 could save midnight by mistake */}catch(e){saved={}}
+const st={id:'west',hour:null,now:false,rain:false,sound:false,map:1,...saved,at:{...saved.at}};
+for(const t of JOURNEYS){const a=st.at[t.id];if(!Array.isArray(a)||!t.legs[a[0]]||!(a[1]>=0))st.at[t.id]=[...t.start]}
+// `at` is where the picture is; st.at[id] is the same thing kept for next time, as [leg, metres]
+trip=JOURNEYS.find(t=>t.id==st.id)||trip;st.id=trip.id;leg=trip.legs[st.at[trip.id][0]];season();if(st.hour==null||!(st.hour>=0&&st.hour<24))st.hour=sunset()-1.600;
+let time=0,fade=0,want=1,rain=st.rain?1:0,away=0,open=1,last=0,quality=1,place=leg.kind,style=place=='boat'?1:0,settling=true,speed=0,pause=4,dark=0,rush=0,urgent=0,mirror=null,lookN=0,next=null;
+const view={tanF:[1,1],look:0,reach:0},calm=matchMedia('(prefers-reduced-motion:reduce)');
+// where your head is, from -1 to 1 each way: `held` by a finger, `sway` from tilting the phone, `at` is the eased sum
+const lean={held:[0,0],sway:[0,0],at:[0,0]},edge1=v=>Math.tanh(v*1.150)/Math.tanh(1.150);
+function leaning(dt){for(const i of[0,1]){lean.sway[i]*=Math.exp(-dt/5);const to=clamp(edge1(clamp(lean.held[i],-1,1))+(calm.matches?0:lean.sway[i]),-1,1);lean.at[i]+=(to-lean.at[i])*(1-Math.exp(-dt*7))}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+
+/* ---------- picture buffers ---------- */
+let W=0,H=0,dpr=1,ms,col,fb,mir,mfb;
+function size(){
+ dpr=Math.min(devicePixelRatio||1,2.500);const cw=innerWidth,ch=innerHeight;let s=dpr*quality;const most=1.9e6;if(cw*ch*s*s>most)s=Math.sqrt(most/(cw*ch));
+ dpr=s;const w=Math.max(2,Math.round(cw*s)),h=Math.max(2,Math.round(ch*s));if(w==W&&h==H)return;W=canvas.width=w;H=canvas.height=h;
+ [ms&&(gl.deleteRenderbuffer(ms.c),gl.deleteRenderbuffer(ms.d),gl.deleteFramebuffer(ms.f)),col&&gl.deleteTexture(col),fb&&gl.deleteFramebuffer(fb),mir&&(gl.deleteTexture(mir.t),gl.deleteRenderbuffer(mir.d),gl.deleteFramebuffer(mir.f))];
+ const n=Math.min(4,gl.getParameter(gl.MAX_SAMPLES));ms={c:gl.createRenderbuffer(),d:gl.createRenderbuffer(),f:gl.createFramebuffer()};
+ gl.bindFramebuffer(gl.FRAMEBUFFER,ms.f);gl.bindRenderbuffer(gl.RENDERBUFFER,ms.c);gl.renderbufferStorageMultisample(gl.RENDERBUFFER,n,gl.RGBA8,W,H);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.RENDERBUFFER,ms.c);
+ gl.bindRenderbuffer(gl.RENDERBUFFER,ms.d);gl.renderbufferStorageMultisample(gl.RENDERBUFFER,n,gl.DEPTH_COMPONENT24,W,H);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,ms.d);
+ col=texture(2,gl.CLAMP_TO_EDGE);gl.texStorage2D(gl.TEXTURE_2D,Math.floor(Math.log2(Math.max(W,H)))+1,gl.RGBA8,W,H);fb=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,col,0);
+ const mw=W>>1,mh=H>>1;mir={t:texture(3,gl.CLAMP_TO_EDGE),d:gl.createRenderbuffer(),f:gl.createFramebuffer(),w:mw,h:mh};gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texStorage2D(gl.TEXTURE_2D,1,gl.RGBA8,mw,mh);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,mir.f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,mir.t,0);gl.bindRenderbuffer(gl.RENDERBUFFER,mir.d);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT24,mw,mh);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,mir.d)}
+
+/* ---------- drawing ---------- */
+const mod=(a,n)=>((a%n)+n)%n;
+function scene(U,flip){
+ const T=shown.map(q=>(q[1].d=q[0],q[1])),far=[...T].reverse(),off=t=>({off:[t.x0-cam.x,t.y0-cam.y],wat:[mod(t.x0,1024),mod(t.y0,1024)]}),up=t=>!flip||t.hi>U.water,grown=t=>{const q=share(t.d);let a=0,b=t.sn;while(a<b){const m=a+b>>1;if(t.rank[m]<q)a=m+1;else b=m}return a};
+ const go=(k,o)=>{use(k);set(U);set({flip,tex:0,...o})};
+ gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.disable(gl.BLEND);gl.clear(gl.DEPTH_BUFFER_BIT);
+ go('land');for(const t of T)if(up(t)){set(off(t));gl.bindVertexArray(t.o);gl.drawElements(gl.TRIANGLES,index.length,gl.UNSIGNED_SHORT,0)}
+ go('thing');for(const t of T)if(t.go){set(off(t));gl.bindVertexArray(t.go);gl.drawArrays(gl.TRIANGLES,0,t.gn)}
+ go('sky',{tex:4});gl.depthFunc(gl.LEQUAL);gl.bindVertexArray(none);gl.drawArrays(gl.TRIANGLES,0,3);
+ if(!flip&&U.Lc[0]>.1){go('leaf',{atlas:1,shade:1});gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);for(const t of far)if(t.l<2&&t.so){set(off(t));gl.bindVertexArray(t.so);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,grown(t))}gl.disable(gl.BLEND);gl.depthMask(true)}
+ if(!flip&&place=='boat'){go('sea',{mirror:3,wat:[mod(cam.x,1024),mod(cam.y,1024)],swell:1});gl.bindVertexArray(seaMesh.o);gl.drawElements(gl.TRIANGLES,seaMesh.n,gl.UNSIGNED_SHORT,0)}
+ if(!flip&&place=='train'){go('loch',{mirror:3,swell:U.water>-1&&U.water<1?leg.swell||0:0});for(const t of T)if(t.wo){set(off(t));gl.bindVertexArray(t.wo);gl.drawArrays(gl.TRIANGLES,0,t.wn)}}
+ go('leaf',{atlas:1,shade:0});if(!flip)gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE);for(const t of T)if(t.so&&up(t)){set(off(t));gl.bindVertexArray(t.so);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,grown(t))}gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE);
+ if(U.lamps>.02){go('lamp',{px:(flip?.5:1)*H/view.tanF[1]*.5});gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.depthMask(false);for(const t of T)if(t.lo){set(off(t));gl.bindVertexArray(t.lo);gl.drawArrays(gl.POINTS,0,t.ln)}gl.depthMask(true)}
+ gl.disable(gl.BLEND)}
+// lochs lie at different heights. The mirror is set to whichever fills most of the view
+function findMirror(){if(place=='boat')return 0;const n=new Map();[25,45,80,140,250,450,800,1500,2800,5000].forEach((z,i)=>{for(let k=-2;k<3;k++){const x=z*(view.look+view.tanF[0]*k*.42),l=level(cam.x+cam.r[0]*x+cam.f[0]*z,cam.y+cam.r[1]*x+cam.f[1]*z);if(l!==null){const q=Math.round(l);const e=n.get(q)||[0,l];e[0]+=1/(i+2);n.set(q,e)}}});let b=null;for(const e of n.values())if(!b||e[0]>b[0])b=e;return b&&b[1]}
+
+// is the sun behind a hill? 1 in the open, 0 in the shade
+let sunV=null,shade=1;
+function sunSeen(){const{el,az}=sunAt(st.hour),x=Math.sin(az),y=Math.cos(az);if(el<-1)return 1;let top=-9;for(let d=60;d<32e3;d*=1.32){const h=d<2500?nearHt(cam.x+x*d,cam.y+y*d):farH(cam.x+x*d,cam.y+y*d);top=Math.max(top,Math.atan2(h-cam.h-d*d*6.7e-8,d)*180/Math.PI)}return ss(-.5,.5,el-top)}
+const hourNow=()=>{const d=new Date();return d.getHours()+d.getMinutes()/60+d.getSeconds()/3600};
+let hand=1;const sideAt=(l,s)=>l.change&&s>=l.change+1?-l.side:l.side;hand=sideAt(leg,st.at[trip.id][1]);
+const lineOf=(d,l)=>d[l.kind=='boat'?'ferry':'rail'],stopsOf=(d,l)=>l.stops||d.stops,placesOf=(d,l)=>l.places||d.places;
+// leaves for another place: the picture fades, and comes back once that stretch of country is ready
+function goTo(t,l,s){const n={trip:t,leg:t.legs[l],s,l,d:null};next=n;want=0;load(n.leg.file).then(d=>{n.d=d},e=>{if(next!=n)return;console.error(e);next=null;want=1;show()});show();sound()}
+function arrive(){const n=next;next=null;const other=n.trip!=trip;trip=n.trip;leg=n.leg;st.id=trip.id;if(D!=n.d){for(const t of tiles.values())drop(t);tiles.clear();jobs.clear();shown=[];D=n.d}
+ if(other){season();if(!st.now)st.hour=sunset()-1.600;dayBar()}place=leg.kind;style=place=='boat'?1:0;st.at[trip.id]=[n.l,clamp(n.s,0,(lineOf(D,leg).n-1)*10)];hand=sideAt(leg,st.at[trip.id][1]);sunV=null;speed=0;dark=0;pause=n.s<30?4:0;want=1;settling=true;mirror=null;lookN=0;au?.mix();show()}
+const along=(p,s)=>{const u=clamp(s/10,0,p.n-1.001),i=Math.floor(u),t=u-i,q=k=>clamp(k,0,p.n-1),g=f=>cub(f(q(i-1)),f(i),f(q(i+1)),f(q(i+2)),t);return[g(p.x),g(p.y),g(p.h)]};
+// steady pace, slowing into each station and waiting there a while
+function travel(dt,path,end){const at=st.at[trip.id],s=at[1],train=place=='train',top=leg.v,run=(train?240:320)*Math.max(1,(top/(train?9:7.700))**2);let gap=1e9,to1=end;
+ for(const q0 of[0,...stopsOf(D,leg),end]){const q=Math.min(q0,end);gap=Math.min(gap,Math.abs(q-s));if(q>s+.5&&q<to1)to1=q}
+ if(pause>0){pause-=dt;speed=0;if(pause<=0&&s>=end-1){const l=(at[0]+1)%trip.legs.length;goTo(trip,l,0)}else if(pause<=0&&sideAt(leg,s+2)!=hand)goTo(trip,at[0],s+2);return}
+ // nobody needs a quarter of an hour of darkness, so a long tunnel is cut to its last half minute
+ if(dark>=1)for(const[a,b]of D.long)if(b-a>1500&&s>a&&s<b-top*25-200){const q=b-top*25;st.hour=mod(st.hour+(q-s)/top/3600,24);at[1]=q;return}
+ const goal=top*clamp(Math.sqrt((gap+1.500)/run),.10,1);speed+=clamp(goal-speed,-dt*.8,dt*.35);const to=s+Math.max(speed,.12)*dt;
+ if(to>=to1){at[1]=to1;pause=to1>=end?22:20;if(to1>=end)load(trip.legs[(at[0]+1)%trip.legs.length].file).catch(()=>{});return}at[1]=to}
+function frame(dt){
+ size();time+=dt;const bt=calm.matches?0:1;
+ if(st.now)st.hour=hourNow();else st.hour=mod(st.hour+dt/3600,24);
+ rain+=clamp((st.rain?1:0)-rain,-dt/5,dt/5);fade+=clamp((settling?0:want)-fade,-dt/.7,dt/1.4);if(fade<=0&&want==0){if(!next)want=1;else if(next.d)arrive()}
+ open+=((away?0:1)-open)*(1-Math.exp(-dt*4));
+ const path=lineOf(D,leg),end=(path.n-1)*10,boat=place=='boat';if(!settling)travel(dt,path,end);
+ const tall=H>W*1.050,a=W/H,tv=tall?.56:.36;view.tanF=[tv*a,tv];view.reach=tall?.17:.26;leaning(dt);const[lx,ly]=lean.at;view.look=-lx*view.reach;
+ const s0=st.at[trip.id][1],p=along(path,s0),A=along(path,s0-(boat?70:14)),B=along(path,s0+(boat?70:14)),tl=Math.hypot(B[0]-A[0],B[1]-A[1])||1;{const tx=(B[0]-A[0])/tl,ty=(B[1]-A[1])/tl,k=(leg.turn||0)*Math.PI/180;cam.f=[-ty*hand*Math.cos(k)+tx*Math.sin(k),tx*hand*Math.cos(k)+ty*Math.sin(k)];cam.r=[cam.f[1],-cam.f[0]]}
+ const side1=lx*(tall?1.300:1.900);cam.x=p[0]+cam.f[0]*(boat?5:1.300)+cam.r[0]*side1;cam.y=p[1]+cam.f[1]*(boat?5:1.300)+cam.r[1]*side1;cam.h=boat?6.500:p[2]+3.300;
+ const inT=!boat&&path.f(Math.round(s0/10))&1?1:0;dark+=clamp(inT-dark,-dt*1.200,dt*1.200);rush=mod(rush+dt*speed*.045*hand,1);
+ {const t0=performance.now();lay(settling?26:urgent?7:2.200);if(window.film){const q=performance.now()-t0;film.cost+=q;film.worst=Math.max(film.worst,q)}}if(settling&&!urgent)settling=false;
+ if(--lookN<0||mirror===undefined){mirror=findMirror();lookN=20;shade=sunSeen()}sunV=sunV===null?shade:sunV+(shade-sunV)*Math.min(1,dt*.5);
+ let roll=0,sh=(tall?.075:.055)-ly*(tall?.11:.075),cy=cam.h+ly*1.300;if(boat)sh-=.045;
+ if(boat){roll=bt*(.010*Math.sin(time*.43)+.005*Math.sin(time*.71+1));sh+=bt*.008*Math.sin(time*.36+2);cy+=bt*.22*Math.sin(time*.52)}
+ else{const j=bt*Math.min(speed/9,1.300);cy+=j*.010*Math.sin(time*5.300)*vn(time*.7,1,9);roll=j*.0022*Math.sin(time*1.100)*vn(time*.3,2,9)}
+ const c=Math.cos(roll),s=Math.sin(roll),U={sunV,...light(st.hour,rain*rain*(3-2*rain)),snowL,leafA:trip.leaf[0],leafB:trip.leaf[1],rot:[c,s,-s,c],tanF:view.tanF,shift:[view.look,sh],yaw:[cam.r[0],cam.f[0],cam.r[1],cam.f[1]],water:mirror??-99,camY:cy,time:mod(time,3600),drift:mod(cam.x*.0000011+time*.00016,1)};
+ U.Lc=U.Lc.map(v=>v*mix(.6,1,sunV));gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,null);
+ if(mirror!==null){gl.bindFramebuffer(gl.FRAMEBUFFER,mir.f);gl.viewport(0,0,mir.w,mir.h);scene(U,1)}
+ gl.bindTexture(gl.TEXTURE_2D,mir.t);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,ms.f);gl.viewport(0,0,W,H);scene(U,0);
+ gl.bindFramebuffer(gl.READ_FRAMEBUFFER,ms.f);gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,fb);gl.blitFramebuffer(0,0,W,H,0,0,W,H,gl.COLOR_BUFFER_BIT,gl.NEAREST);gl.invalidateFramebuffer(gl.READ_FRAMEBUFFER,[gl.COLOR_ATTACHMENT0,gl.DEPTH_ATTACHMENT]);
+ gl.activeTexture(gl.TEXTURE2);gl.generateMipmap(gl.TEXTURE_2D);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.disable(gl.DEPTH_TEST);use('glass');set(U);
+ const edge=style?19:16,m=(edge+open*3)*dpr,b=mix(edge,sillH,open)*dpr,l=m,rw=(W-2*m)/2,rh=(H-m-b)/2,r=style?Math.min(rw,rh,(tall?170:130)*dpr):Math.min(44*dpr,rw,rh);
+ set({scene:2,tex:0,res:[W,H],pane:[l,b,W-m,H-m],look:[r,style,fade*fade*(3-2*fade),dpr],rainA:rain,tunnel:dark,rush,lean:lean.at});gl.bindVertexArray(none);gl.drawArrays(gl.TRIANGLES,0,3)}
+
+let sillH=90,slow=0,held=false,raf=0;
+const measure=()=>{sillH=$('sill').offsetHeight+16};
+function tick(now){raf=requestAnimationFrame(tick);const dt=Math.min(.1,(now-last)/1000||.016);last=now;frame(dt);
+ if(time>4&&dt<.1&&!settling){slow=mix(slow||dt,dt,.03);if(slow>.024&&quality>.5&&time>nextQ){quality=Math.max(.5,quality*.85);nextQ=time+3;slow=0}}
+ if(!held&&(tickN++%60)==0){showHour();showWay();drawMap();if(st.sound)au?.mix();if(tickN%600==1)save()}}
+let tickN=0,nextQ=5;
+const start=()=>{if(!raf&&!held){last=performance.now();raf=requestAnimationFrame(tick)}},stop=()=>{cancelAnimationFrame(raf);raf=0};
+
+/* ---------- sound, all of it synthesised ---------- */
+let au;
+function audio(){
+ const A=new(window.AudioContext||window.webkitAudioContext)(),sr=A.sampleRate,out=A.createGain();out.gain.value=0;out.connect(A.destination);
+ const N=(brown)=>{const n=sr*9|0,b=A.createBuffer(2,n,sr);for(let c=0;c<2;c++){const d=b.getChannelData(c);let y=0;for(let i=0;i<n;i++){const w=Math.random()*2-1;y=brown?(y+.02*w)/1.02:w;d[i]=brown?y*3.5:w*.5}const f=sr*.5|0;for(let i=0;i<f;i++){const t=i/f;d[i]=d[i]*Math.sqrt(t)+d[n-f+i]*Math.sqrt(1-t)}}b.end=(n-(sr*.5|0))/sr;return b};
+ const br=N(1),wh=N(0),src=b=>{const s=A.createBufferSource();s.buffer=b;s.loop=true;s.loopEnd=b.end;s.start(0,Math.random()*5);return s};
+ const fil=(t,f,q=.7)=>{const x=A.createBiquadFilter();x.type=t;x.frequency.value=f;x.Q.value=q;return x},gain=v=>{const g=A.createGain();g.gain.value=v;return g};
+ const chain=(...n)=>{for(let i=1;i<n.length;i++)n[i-1].connect(n[i]);return n[n.length-1]};
+ const lfo=(f,d,p)=>{const o=A.createOscillator();o.frequency.value=f;chain(o,gain(d)).connect(p);o.start()};
+ const T=gain(0),B=gain(0),R=gain(0);[T,B,R].forEach(g=>g.connect(out));
+ chain(src(br),fil('lowpass',210),gain(1.150),T);const hiss=gain(.055);chain(src(wh),fil('bandpass',620,.5),hiss,T);lfo(.13,.018,hiss.gain);
+ const eng=gain(.10);for(const[f,g]of[[41,1],[61.5,.45],[82.3,.3]]){const o=A.createOscillator();o.type='triangle';o.frequency.value=f;chain(o,gain(g),eng);o.start()}lfo(5.100,.025,eng.gain);chain(eng,fil('lowpass',180),B);
+ const w1=gain(.16),w2=gain(.05);chain(src(br),fil('lowpass',480),w1,B);lfo(.17,.09,w1.gain);chain(src(wh),fil('bandpass',950,.6),w2,B);lfo(.11,.028,w2.gain);lfo(.29,.018,w2.gain);
+ chain(src(wh),fil('highpass',2300),gain(.035),R);chain(src(wh),fil('bandpass',1100,.8),gain(.03),R);
+ // two axles, then two more, over each rail joint
+ let next=0;const hit=(t,v)=>{const s=A.createBufferSource();s.buffer=wh;const g=gain(0);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.004);g.gain.exponentialRampToValueAtTime(.0004,t+.11);chain(s,fil('bandpass',330,1.200),g,T);s.start(t,Math.random()*7,.14);
+  const o=A.createOscillator(),k=gain(0);o.frequency.setValueAtTime(92,t);o.frequency.exponentialRampToValueAtTime(48,t+.12);k.gain.setValueAtTime(0,t);k.gain.linearRampToValueAtTime(v*.55,t+.006);k.gain.exponentialRampToValueAtTime(.0004,t+.17);chain(o,k,T);o.start(t);o.stop(t+.2)};
+ setInterval(()=>{if(A.state!='running'||place!='train'||speed<1.200){next=0;return}if(next<A.currentTime)next=A.currentTime+.1;while(next<A.currentTime+1.300){const v=.26+.1*Math.random();hit(next,v);hit(next+Math.min(2.400/speed+.07,1.500),v*.8);next+=18.300/speed}},400);
+ return{A,out,mix(){const t=A.currentTime,s=(p,v,k=.8)=>p.setTargetAtTime(v,t,k);s(out.gain,st.sound?.8:0,.5);const to=(next?.leg||leg).kind;s(T.gain,place=='train'&&to=='train'?.10+.9*Math.min(1.100,speed/9)**1.300:0);s(B.gain,to=='boat'?1:0);s(R.gain,st.rain?1:0,2)}}}
+function sound(){if(st.sound&&!au){try{au=audio()}catch(e){return}}if(!au)return;if(st.sound&&!document.hidden)au.A.resume();au.mix();if(!st.sound)setTimeout(()=>{if(!st.sound)au.A.suspend()},2500)}
+
+/* ---------- the sill ---------- */
+const word=h=>{const m=Math.floor(h*60+.01)%1440,d=new Date(2000,0,1,m/60|0,m%60);return d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})};
+let dragging=false;
+function showHour(){if(!dragging)$('hour').value=st.hour;$('now').textContent=word(st.hour);$('hour').setAttribute('aria-valuetext',word(st.hour))}
+function show(){const t=next?.trip||trip;$('title').textContent=t.name;$('chart').setAttribute('aria-pressed',st.map>0);$('chart').classList.toggle('relief',st.map==2);$('chart').setAttribute('aria-label','Map: '+['off','the line','the line over the hills'][st.map]);for(const k of['rain','sound','now'])$(k).setAttribute('aria-pressed',!!st[k]);showHour();showWay();dots();save()}
+let timer;const wake=()=>{away=0;document.body.classList.remove('away');clearTimeout(timer);timer=setTimeout(rest,6000)},rest=()=>{if(dragging||sliding||!$('credits').hidden||!$('list').hidden||document.activeElement?.matches?.(':focus-visible'))return wake();away=1;document.body.classList.add('away')};
+// the slider runs the whole journey, every leg end to end
+let sliding=false;const MAPS=window.MAPS||{},size1=(t,l)=>MAPS[t.id].km[l]*1000,whole1=t=>t.legs.reduce((n,_,l)=>n+size1(t,l),0),upTo=(t,l)=>t.legs.slice(0,l).reduce((n,_,i)=>n+size1(t,i),0);
+const spot=u=>{const t=next?.trip||trip;let m=u*whole1(t),l=0;while(l<t.legs.length-1&&m>size1(t,l)){m-=size1(t,l);l++}return[l,Math.min(m,size1(t,l)-15)]};
+const nameAt=(l,s)=>{const P=l.places||(loadsReady(l)?.places);if(!P)return'';let n='';if(trip.id=='west'){for(const[a,b]of P)if(s>=a)n=b;return n}let e=1e9;for(const[a,b]of P)if(Math.abs(a-s)<e){e=Math.abs(a-s);n=b}return n};
+const loadsReady=l=>l.file==leg.file?D:next?.leg.file==l.file?next.d:null;
+const here=()=>next?[next.trip.legs.indexOf(next.leg),next.s]:st.at[trip.id];
+function showWay(){const t=next?.trip||trip,[l,s]=here();if(!sliding){$('way').value=(upTo(t,l)+s)/whole1(t)*1000;$('where').textContent=nameAt(t.legs[l],s)||(l?t.b:t.a)}$('way').setAttribute('aria-valuetext',$('where').textContent)}
+let dotted='';const stopsSeen={};
+function dots(){if(!D)return;const t=next?.trip||trip;stopsSeen[trip.id+trip.legs.indexOf(leg)]=stopsOf(D,leg);const k=t.id+Object.keys(stopsSeen).length;if(k==dotted)return;dotted=k;
+ $('dots').innerHTML=t.legs.flatMap((_,l)=>[0,size1(t,l),...(stopsSeen[t.id+l]||[])].map(s=>(upTo(t,l)+Math.min(s,size1(t,l)))/whole1(t))).map(u=>`<i style="left:${u*100}%"></i>`).join('')}
+$('way').oninput=e=>{sliding=true;const[l,s]=spot(e.target.value/1000),t=next?.trip||trip;$('where').textContent=nameAt(t.legs[l],s)||(l?t.b:t.a);drawMap(l,s);wake()};
+$('way').onchange=e=>{sliding=false;goTo(next?.trip||trip,...spot(e.target.value/1000))};
+$('chart').onclick=()=>{st.map=(st.map+1)%3;show();drawMap()};$('map').onclick=()=>{st.map=st.map==1?2:1;show();drawMap();wake()};
+const shape=(t,W1,H1)=>{const m=MAPS[t.id],a=m.legs.flat();let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<a.length;i+=2){x0=Math.min(x0,a[i]);x1=Math.max(x1,a[i]);y0=Math.min(y0,a[i+1]);y1=Math.max(y1,a[i+1])}const k=Math.min(W1/(x1-x0||1),H1/(y1-y0||1));return{k,x:(W1-(x1-x0)*k)/2-x0*k,y:(H1-(y1-y0)*k)/2-y0*k}};
+const lasts=t=>{const m=t.legs.reduce((n,l,i)=>n+size1(t,i)/l.v,0)/60-(t.cut||0);return m<90?`${Math.round(m/5)*5} minutes`:`${Math.round(m/30)/2} hours`.replace('.5',' ½').replace('0 ½','½')};
+$('pick').onclick=()=>{$('list').firstElementChild.innerHTML=JOURNEYS.map(t=>{const f=shape(t,68,56),d=MAPS[t.id].legs.map((a,l)=>{let p='';for(let i=0;i<a.length;i+=8)p+=(i?'L':'M')+(a[i]*f.k+f.x+4).toFixed(1)+' '+(a[i+1]*f.k+f.y+4).toFixed(1);return`<path d="${p}"${t.legs[l].kind=='boat'?' stroke-dasharray="1 5"':''}/>`}),a0=MAPS[t.id].legs[0],z=MAPS[t.id].legs.at(-1),c=(x,y)=>`<circle cx="${(x*f.k+f.x+4).toFixed(1)}" cy="${(y*f.k+f.y+4).toFixed(1)}" r="3.200" fill="currentColor" stroke="none"/>`;
+ return`<button data-id="${t.id}"${t==(next?.trip||trip)?' aria-current="true"':''}><svg viewBox="0 0 76 64">${d.join('')}${c(a0[0],a0[1])}${c(z.at(-2),z.at(-1))}</svg><span><b>${t.name}</b><small>${t.sub}. About ${lasts(t)}.</small></span></button>`}).join('');$('list').hidden=false;$('list').querySelector('[aria-current]')?.focus({preventScroll:true})};
+$('list').onclick=e=>{const b=e.target.closest('button');$('list').hidden=true;$('pick').focus({preventScroll:true});$('pick').blur();if(b){const t=JOURNEYS.find(t=>t.id==b.dataset.id);if(t!=(next?.trip||trip)){dotted='';goTo(t,...st.at[t.id])}}wake()};
+addEventListener('keydown',e=>{if(e.key=='Escape'){$('list').hidden=true;$('credits').hidden=true}});
+
+/* ---------- the map: the line alone, or the line over the hills ---------- */
+const relief={};
+async function hills(t){const m=MAPS[t.id];if(relief[t.id])return relief[t.id];const b=atob(m.relief),u=Uint8Array.from(b,c=>c.charCodeAt(0)),z=new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer());
+ const{w,h}=m;for(let y=0;y<h;y++)for(let x=1;x<w;x++)z[y*w+x]=z[y*w+x]+z[y*w+x-1]&255;
+ const H=(x,y)=>{const v=z[clamp(y,0,h-1)*w+clamp(x,0,w-1)];return v==255?0:(v/250)**2*m.top},cv=document.createElement('canvas');cv.width=w;cv.height=h;const g=cv.getContext('2d'),im=g.createImageData(w,h),T=t.tops,wet=lin('#38596a'),deep=lin('#223c4e'),white=[.72,.76,.80],ink=v=>Math.round(clamp(v)**.4545*255);
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x,e=H(x,y),n=fbm(x/9,y/9,90,3);let c;
+  if(z[i]==255){let d=0;for(const[a,b]of[[2,0],[-2,0],[0,2],[0,-2]]){const q=z[clamp(y+b,0,h-1)*w+clamp(x+a,0,w-1)];d+=q==255?1:0}c=mix3(wet,deep,d/4*.6+.4*n)}
+  else{const e2=e*(.85+.3*n);c=mix3(mix3(PAL.green,PAL.olive,.4),PAL.olive,ss(T[0]*.2,T[0]+20,e2));c=mix3(c,PAL.moor,ss(T[0]*.6,T[1]+60,e2)*.8);c=mix3(c,PAL.heath,ss(T[1],T[1]+420,e2)*.7);c=mix3(c,PAL.rock,ss(T[2],T[2]+420,e2)*.8);c=mix3(c,white,ss(snowL-70,snowL+260,e2)*.92);
+   const s=clamp(1+((H(x+1,y)-H(x-1,y))*-.9+(H(x,y+1)-H(x,y-1))*-.9)/(m.res*1.100)*-1.500,.42,1.75);c=c.map(v=>v*s*(.9+.2*n))}
+  im.data.set([ink(c[0]),ink(c[1]),ink(c[2]),255],i*4)}
+ g.putImageData(im,0,0);for(const k in relief)delete relief[k];return relief[t.id]=cv}
+let mapKey='';
+async function drawMap(l0,s0){const cv=$('map');cv.hidden=!st.map;if(!st.map)return;const t=next?.trip||trip,m=MAPS[t.id],q=here(),l=l0??q[0],s=s0??q[1],back=st.map==2?await hills(t).catch(()=>null):null;
+ const tall=innerHeight>innerWidth*1.050,room=tall?[innerWidth*.56,innerHeight*.23]:[innerWidth*.27,Math.min(innerHeight*.44,(innerHeight-(open>.5?sillH:0))*.62)],px=Math.min(devicePixelRatio||1,3),pad=back?0:30;
+ // the plain map is cut to the line; the hills keep some country round it
+ let W1,H1,f;if(back){const k=Math.min(room[0]/m.w,room[1]/m.h);W1=m.w*k;H1=m.h*k;f={k:k/10,x:0,y:0}}else{const a=m.legs.flat();let x0=1e9,y0=1e9,x1=0,y1=0;for(let i=0;i<a.length;i+=2){x0=Math.min(x0,a[i]);x1=Math.max(x1,a[i]);y0=Math.min(y0,a[i+1]);y1=Math.max(y1,a[i+1])}const k=Math.min((room[0]-24)/(x1-x0),(room[1]-2*pad)/(y1-y0));W1=Math.max((x1-x0)*k+24,150);H1=(y1-y0)*k+2*pad;f={k,x:(W1-(x1-x0)*k)/2-x0*k,y:pad-y0*k}}
+ const edge=(tall?16:20)+(open>.5?6:0)+14;cv.style.cssText=`width:${W1}px;height:${H1}px;right:calc(${edge}px + env(safe-area-inset-right));top:calc(${edge+(style&&tall?46:style?22:0)}px + env(safe-area-inset-top))`+(style&&!tall?`;margin-right:${Math.min(60,innerHeight*.12)}px`:style?`;margin-right:${(innerWidth-W1)/2-edge}px`:'');
+ cv.width=Math.round(W1*px);cv.height=Math.round(H1*px);const g=cv.getContext('2d');g.scale(px,px);
+ if(back){const r=14;g.save();g.beginPath();g.roundRect(0,0,W1,H1,r);g.clip();g.imageSmoothingQuality='high';g.drawImage(back,0,0,W1,H1);const el=sunAt(st.hour).el;g.fillStyle=`rgba(12,16,34,${.62*ss(6,-9,el)+.06})`;g.fillRect(0,0,W1,H1);
+  const v=g.createRadialGradient(W1/2,H1/2,Math.min(W1,H1)*.3,W1/2,H1/2,Math.max(W1,H1)*.68);v.addColorStop(0,'rgba(20,14,8,0)');v.addColorStop(1,'rgba(20,14,8,.42)');g.fillStyle=v;g.fillRect(0,0,W1,H1);g.restore();
+  g.beginPath();g.roundRect(1.500,1.500,W1-3,H1-3,r-1.500);g.lineWidth=3;g.strokeStyle=style?'#9a7440':'#5d4330';g.stroke();g.beginPath();g.roundRect(3.300,3.300,W1-6.600,H1-6.600,r-3.300);g.lineWidth=.8;g.strokeStyle='rgba(12,8,5,.7)';g.stroke()}
+ const X=(a,i)=>[a[i]*f.k+f.x,a[i+1]*f.k+f.y];g.lineCap=g.lineJoin='round';g.shadowColor='rgba(10,12,20,.55)';g.shadowBlur=back?3:5;
+ const trace=(a,n0,n1)=>{g.beginPath();for(let i=n0;i<=n1;i++){const[x,y]=X(a,i*2);i==n0?g.moveTo(x,y):g.lineTo(x,y)}g.stroke()};let me;
+ m.legs.forEach((a,i)=>{const n=a.length/2-1,u=i<l?n:i>l?0:clamp(s/size1(t,i))*n;g.setLineDash(t.legs[i].kind=='boat'?[.1,5]:[]);g.lineWidth=t.legs[i].kind=='boat'?2.600:2.200;g.strokeStyle='rgba(255,246,228,.62)';trace(a,Math.floor(u),n);g.strokeStyle='#ffd694';if(u>=1)trace(a,0,Math.floor(u));
+  if(i==l){const k=Math.min(Math.floor(u),n-1),[x,y]=X(a,k*2),[p,r]=X(a,k*2+2);me=[mix(x,p,u-k),mix(y,r,u-k)]}});g.setLineDash([]);
+ const A=X(m.legs[0],0),Z=X(m.legs.at(-1),m.legs.at(-1).length-2);g.fillStyle='#fff6e4';for(const[x,y]of[A,Z]){g.beginPath();g.arc(x,y,3.800,0,7);g.fill()}
+ g.font='500 13.500px Cabin,sans-serif';g.shadowColor='rgba(10,12,20,.85)';g.shadowBlur=4;const lab=(n,[x,y],up)=>{const w=g.measureText(n).width;if(Math.abs(me[0]-x)<w/2+9&&Math.abs(me[1]-(y+(up?-14:16)))<15)up=!up;for(let k=0;k<2;k++)g.fillText(n,clamp(x-w/2,back?9:4,W1-w-(back?9:4)),clamp(y+(up?-10:20),back?18:13,H1-(back?9:4)))};lab(t.a,A,A[1]<=Z[1]);lab(t.b,Z,Z[1]<A[1]);
+ g.shadowColor='rgba(255,190,100,.95)';g.shadowBlur=12;g.fillStyle='#ffb950';g.beginPath();g.arc(...me,5.600,0,7);g.fill();g.shadowBlur=0;g.fillStyle='#fff7e8';g.beginPath();g.arc(...me,3,0,7);g.fill()}
+$('about').onclick=()=>{$('credits').hidden=false};$('credits').onclick=e=>{if(e.target.tagName!='A')$('credits').hidden=true};
+$('rain').onclick=()=>{st.rain=!st.rain;show();sound()};
+$('sound').onclick=()=>{st.sound=!st.sound;show();sound()};
+$('now').onclick=()=>{st.now=!st.now;if(st.now)st.hour=hourNow();show()};
+$('hour').oninput=e=>{st.now=false;st.hour=+e.target.value%24;$('now').textContent=word(st.hour);$('now').setAttribute('aria-pressed',false);wake()};
+$('hour').onpointerdown=()=>{dragging=true};for(const e of['pointerup','pointercancel'])addEventListener(e,()=>{if(dragging){dragging=false;show()}});$('hour').onchange=show;
+// drag to lean. The view follows the finger and stays where you leave it.
+let grip=null,moved=false;
+canvas.addEventListener('pointerdown',e=>{if(grip)return;grip={id:e.pointerId,t:e.timeStamp,x:e.clientX,y:e.clientY,from:[...lean.held]};moved=false;try{canvas.setPointerCapture(e.pointerId)}catch(_){}});
+canvas.addEventListener('pointermove',e=>{if(grip?.id!==e.pointerId)return;const x=e.clientX-grip.x,y=e.clientY-grip.y;if(!moved&&Math.hypot(x,y)<9)return;if(!moved){moved=true;grip.x+=x;grip.y+=y;return}
+ const u=Math.min(innerWidth,innerHeight)*.55;lean.held=[clamp(grip.from[0]+x/u,-1,1),clamp(grip.from[1]-y/u,-1,1)]});
+// double tap by when the finger landed, because the browser's own dblclick is missed when a frame is slow
+let tapped={t:-1e9,x:0,y:0};
+for(const n of['pointerup','pointercancel'])canvas.addEventListener(n,e=>{if(grip?.id!==e.pointerId)return;const{t,x,y}=grip;grip=null;if(moved||n!='pointerup'){tapped.t=-1e9;return}
+ if(t-tapped.t<450&&Math.hypot(x-tapped.x,y-tapped.y)<48){lean.held=[0,0];tapped.t=-1e9}else tapped={t,x,y}});
+addEventListener('keydown',e=>{const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(k&&e.target.tagName!='INPUT')lean.held=lean.held.map((v,i)=>clamp(v+k[i]*.2,-1,1))});
+// the Android app calls this with how far the phone has just turned, in radians
+window.turned=(x,y)=>{lean.sway[0]=clamp(lean.sway[0]+x*1.700,-.8,.8);lean.sway[1]=clamp(lean.sway[1]+y*1.700,-.8,.8)};
+canvas.addEventListener('click',()=>{if(moved){moved=false;return}if(away)wake();else{clearTimeout(timer);rest()}});
+$('sill').addEventListener('click',wake);addEventListener('keydown',wake);addEventListener('pointermove',e=>{if(e.pointerType=='mouse'&&!grip)wake()});
+if(st.sound)addEventListener('pointerdown',sound,{once:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();save();au?.A.suspend()}else{start();sound();lock()}});
+let lk;const lock=async()=>{try{lk=await navigator.wakeLock?.request('screen')}catch(e){}};lock();
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();stop()});canvas.addEventListener('webglcontextrestored',()=>location.reload());
+new ResizeObserver(()=>{measure();if(D)drawMap()}).observe($('sill'));document.fonts?.ready.then(measure);
+function dayBar(){const g=[];for(let h=0;h<=24;h+=.75){const e=sunAt(h).el;g.push((e<-9?'#1b2745':e<-3?'#4b3f68':e<0?'#c06a55':e<4?'#efb07c':e<9?'#d5d3c0':'#8fc0e4')+` ${h/24*100}%`)}document.documentElement.style.setProperty('--day',`linear-gradient(90deg,${g.join()})`)}
+dayBar();show();measure();load(leg.file).then(d=>{D=d;show();sound();wake();drawMap();start()}).catch(e=>{console.error(e);$('sorry').textContent='This journey could not be opened. Check your internet connection and try again. If that doesn’t help, updating your browser may.';$('sorry').hidden=false});
+// used when filming the page frame by frame
+window.film={cost:0,worst:0,step(dt,real){if(!real)fade=1;frame(dt);gl.finish();return{urgent,err:gl.getError()}},lean,st,sunAt,ready:()=>!!D,at:s=>along(lineOf(D,leg),s),info:()=>({tiles:tiles.size,shown:shown.length,trees:shown.reduce((n,q)=>{for(const r of q[1].rank||[])if(r<share(q[0]))n++;return n},0),mirror,speed,settling,urgent,s:st.at[trip.id][1],leg:st.at[trip.id][0],id:trip.id,place,cam,next:!!next,hand}),hold(){held=true;stop()},async shot(o={}){if(o.id||o.leg!=null){const t=JOURNEYS.find(t=>t.id==(o.id||trip.id)),l=o.leg||0;next={trip:t,leg:t.legs[l],l,s:o.s||0,d:null};leg=next.leg;next.d=await load(next.leg.file);leg=trip.legs[0];arrive()}if(o.s!=null){st.at[trip.id][1]=o.s;hand=sideAt(leg,o.s);sunV=null;settling=true;lookN=0;pause=0;speed=leg.v;dark=0}if(o.map!=null)st.map=o.map;if(o.hour!=null){st.hour=o.hour;st.now=false}if(o.rain!=null){st.rain=o.rain;rain=o.rain?1:0}if(o.open!=null){open=o.open;away=!o.open;document.body.classList.toggle('away',!!away)}if(o.lean){lean.held=[...o.lean];lean.at=o.lean.map(edge1)}want=1;show();let n=0;do{fade=1;frame(n?.0001:o.dt??.001)}while((settling||urgent)&&++n<900);if(n){lookN=0;fade=1;frame(.0001)}gl.finish();showWay();await drawMap();return{n,...this.info(),cam:0,err:gl.getError()}}};
+}
+</script>
+</body>
+</html>
