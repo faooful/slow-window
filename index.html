@@ -766,7 +766,7 @@ function light(t,rain){
 
 /* ---------- state ---------- */
 const KEY='slow-window-4';let saved={};try{saved=JSON.parse(localStorage.getItem(KEY));if(!saved){saved=JSON.parse(localStorage.getItem('slow-window-3'))||{};delete saved.hour}/* 3.0 could save midnight by mistake */}catch(e){saved={}}
-const st={id:'west',hour:null,now:false,rain:false,sound:false,map:1,...saved,at:{...saved.at}};
+const st={id:'bergen',hour:null,now:false,rain:false,sound:false,map:1,...saved,at:{...saved.at}};
 for(const t of JOURNEYS){const a=st.at[t.id];if(!Array.isArray(a)||!t.legs[a[0]]||!(a[1]>=0))st.at[t.id]=[...t.start]}
 // `at` is where the picture is; st.at[id] is the same thing kept for next time, as [leg, metres]
 trip=JOURNEYS.find(t=>t.id==st.id)||trip;st.id=trip.id;leg=trip.legs[st.at[trip.id][0]];season();if(st.hour==null||!(st.hour>=0&&st.hour<24))st.hour=sunset()-1.600;
