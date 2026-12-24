@@ -144,7 +144,7 @@ vec3 place(out vec3 n){float c=cos(i.w),s=sin(i.w);vec3 p=a.xyz;if(a.w>5.5&&a.w<
 `;
 const LOOK=`uniform vec3 shr,shu,shd,ofs;uniform vec2 shz;vec4 look(vec3 p){return vec4(dot(p,shr)*shz.x,dot(p,shu)*shz.x,max(-1.,-dot(p,shd)*shz.y),1.);}
 `;
-const CUT=`if(flip>.5&&P.y+camY<water-.3)discard;`;
+const CUT=`if(flip>.5&&P.y+camY<water-.02)discard;`;
 const OUT=`out vec4 o;vec3 enc(vec3 c){c=max(c,0.);c=mix(c,.6+.4*(1.-exp(-(c-.6)/.4)),step(.6,c));return pow(c,vec3(.4545));}
 `;
 // shadows: three square maps seen from the sun. sh0 is the near ground, sh1 the neighbourhood, sh2 the hills
@@ -238,7 +238,7 @@ void main(){${CUT}vec4 t=texture(atlas,U);vec2 dx=dFdx(U*vec2(2048.,1024.)),dy=d
  if(k==3)c=mix(vec3(.035,.085,.035),vec3(.07,.12,.04),v);if(k==4)c=mix(vec3(.10,.095,.035),vec3(.17,.105,.05),v);
  if(k==5)c=mix(vec3(.075,.07,.026),vec3(.125,.09,.036),v);if(k==6)c=mix(leafA*1.2,leafB*1.18,v);if(k==7)c=vec3(.72,.68,.6);
  float fr=smoothstep(snowL-60.,snowL+260.,H);if(k!=3&&k!=7)c=mix(c,vec3(.17,.145,.125),fr*.8);c=mix(c,vec3(.55,.60,.68),fr*smoothstep(.30,.75,t.b+.25*nn.y)*(k==3?.55:.38));
- c*=mix(vec3(1.10,.94,.86),vec3(.88,1.06,.95),fract(v*5.3));c*=.25+1.35*t.b;vec3 e=normalize(P);
+ c*=mix(mix(vec3(1.10,.94,.86),vec3(.88,1.06,.95),fract(v*5.3)),vec3(1.),fr);c*=.25+1.35*t.b;vec3 e=normalize(P);
  float df=max(dot(n,L)*.75+.25,0.);float back=pow(max(dot(e,L),0.),4.)*(k==7||k==5?.2:k==4?.35:.9)*t.b;
  c*=amb*(.75+.35*n.y)*mix(.55,1.,smoothstep(0.,.25,G.y))+Lc*(df*.95+back)*sunlit(mix(P+L*T.w*.3,Q,.6),vec3(0.));
  o=vec4(enc(haze(c,P)),a);}`],
@@ -545,7 +545,7 @@ function paint(x,y,h,flat,cell,o){const T=trip.tops,c=cover(x,y),a=fbm(x/210,y/2
   default:p=mix3(mix3(PAL.olive,PAL.moor,ss(.35,.6,a)),PAL.tawny,ss(.5,.75,b)*.7);p=mix3(p,PAL.green,ss(T[0],T[0]*.17,h)*ss(.35,.65,vn(x/170,y/170,48))*.75);p=mix3(p,PAL.heath,ss(T[1],T[1]+300,h)*ss(.4,.65,b*.5+a*.5)*.75)}
  const steep=1-flat,soft=cell>20?.6:1;if(c!=2)p=mix3(p,PAL.rock,Math.max(mix(.5,ss(.09,.46,steep+.14*(b-.5)),soft*ss(.02,.1,steep)+(1-ss(.02,.1,steep)))*.85,ss(T[2],T[2]+420,h+160*(a-.5))*.8));
  const l=cell<=32?level(x,y):null;if(l!==null&&h<l+1.300)p=mix3(h<l?PAL.wet.map(v=>v*.5):PAL.rock.map(v=>v*.62),p,ss(-.2,1.300,h-l)*(c==11?1:.9));
- o[0]=p[0];o[1]=p[1];o[2]=p[2];o[3]=c==8&&(l===null||h<l+.25)?0:c==12?1:ss(snowL-70,snowL+230,h+260*(a-.5)+130*(b-.5))*(1-ss(.20,.42,steep+.12*(b-.5))*.85)*(c==2?.30:c==3?.38:c==1?.55:1)*(l!==null&&h<l+1?0:1)}
+ o[0]=p[0];o[1]=p[1];o[2]=p[2];o[3]=c==12?1:ss(snowL-70,snowL+230,h+260*(a-.5)+130*(b-.5))*(1-ss(.20,.42,steep+.12*(b-.5))*.85)*(c==2?.30:c==3?.38:c==1?.55:1)*(l!==null&&h<l?.9:1)}
 
 /* ---------- squares of country, finer as they come nearer ---------- */
 const CELLS=32,TOP=7,side=l=>256*2**l,share=d=>Math.min(1,Math.max(.03,(440/Math.max(d,1))**1.150));

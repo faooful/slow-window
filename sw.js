@@ -1,9 +1,9 @@
 // Keeps the site on the device, so it opens with no internet.
 // The page and the first journey are kept on the first visit, and every other journey when it is first chosen,
 // or all of them once the site is on the home screen. A new version shows as soon as it has arrived if nobody has touched the page yet, or else the next time the site is opened.
-const page = 'slow-window-page-e271bf04ae53', routes = 'slow-window-routes';
+const page = 'slow-window-page-f50e9fd32bd2', routes = 'slow-window-routes';
 const shell = ["./", "land/maps.js", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
-const land = {"land/albula.js": "973e24aefb56", "land/bergen.js": "82ced1fefd91", "land/brown.js": "1cdb1efa2d1c", "land/coast.js": "aebceb338758", "land/dlr.js": "f2e4f7ab509a", "land/flam.js": "8b464333599e", "land/glacier.js": "5cacfb4b94b2", "land/lofoten.js": "e00424e2ae91", "land/naeroy.js": "a00f5093845c", "land/settle.js": "0b240488d068", "land/seven.js": "107721b15517", "land/west.js": "a76c12bde58b", "land/yamanote.js": "169aa6e0d81e"}; // each journey and its fingerprint, so an unchanged one is never fetched twice
+const land = {"land/albula.js": "d5e73104dafc", "land/bergen.js": "f3ae960ded3f", "land/brown.js": "f11cd1bcff4a", "land/coast.js": "4e5c5b5e4ee4", "land/dlr.js": "fdca770043f9", "land/flam.js": "6b3236050f46", "land/glacier.js": "7190f66b7a8f", "land/lofoten.js": "52e8e6139b18", "land/naeroy.js": "d4c2f16d8005", "land/settle.js": "89a7c3fb3ac2", "land/seven.js": "64d8cc6a7fb6", "land/west.js": "38aa8c0b3f0f", "land/yamanote.js": "f097926f1d5c"}; // each journey and its fingerprint, so an unchanged one is never fetched twice
 const base = new URL('./', location).href, first = 'land/bergen.js';
 const kept = f => base + f + '?' + land[f];
 
